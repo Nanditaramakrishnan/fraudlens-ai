@@ -24,7 +24,7 @@ right = 0
 print("| Reply | My label | Rule's answer | Result |\n|---|---|---|---|")
 for row in read("practice_replies.csv"):
     case = cases[row["case_id"]]
-    got = answer(checks_from_case(case), case["bank_question"], row["reply"])
+    got = answer(checks_from_case(case), case["bank_question"], row["reply"], case["reply_date"])
     ok = got == labels[row["reply_id"]]
     right += ok
     print(f"| {row['reply_id']} | {labels[row['reply_id']]} | {got} | {'right' if ok else 'wrong'} |")

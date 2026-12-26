@@ -8,6 +8,8 @@ import unittest
 
 from keyword_rules import CANT_CHECK, CONTRADICTS, MATCHES, answer
 
+TODAY = "2026-06-15"
+
 CLEAN = {
     "months_at_address": "36", "job_status": "employed", "email_matches_name": "yes",
     "phone_valid": "yes", "from_another_country": "no",
@@ -17,7 +19,7 @@ CLEAN = {
 
 class KeywordRules(unittest.TestCase):
     def check(self, expected, question, reply, **changes):
-        self.assertEqual(answer({**CLEAN, **changes}, question, reply), expected, reply)
+        self.assertEqual(answer({**CLEAN, **changes}, question, reply, TODAY), expected, reply)
 
     def test_address(self):
         q = "When did you move in?"
@@ -63,6 +65,24 @@ class KeywordRules(unittest.TestCase):
         self.check(CONTRADICTS, q, "I lost my job in spring.")
         self.check(CANT_CHECK, q, "I start a new job soon.", job_status="unemployed")
 
+    def test_dates(self):
+        q = "When did you move in?"
+        self.check(MATCHES, q, "It was in January, on a snowy day.", months_at_address="5")
+        self.check(MATCHES, q, "Just before Christmas.", months_at_address="6")
+        self.check(MATCHES, q, "We came here in 2023.")
+        self.check(CONTRADICTS, q, "We came here in 2010.")
+        self.check(CONTRADICTS, q, "In March last year.", months_at_address="3")
+
+    def test_counting_applications(self):
+        q = "How many other applications came from your laptop this spring?"
+        three = {"other_apps_same_device_last_2_months": "3"}
+        self.check(MATCHES, q, "There were three, all from my family.", **three)
+        self.check(MATCHES, q, "My sister sent one and my dad sent two.", **three)
+        self.check(CONTRADICTS, q, "None that I know of.", **three)
+        self.check(CONTRADICTS, q, "It was only this one.", **three)
+        self.check(CONTRADICTS, q, "I think there were nine.", **three)
+        self.check(CANT_CHECK, q, "I would have to ask my family about that.", **three)
+
     def test_dodging_is_not_matches(self):
         self.check(CANT_CHECK, "When did you move in?", "I have a job in a bakery.")
 
@@ -72,7 +92,7 @@ class KeywordRules(unittest.TestCase):
 
     def test_only_three_answers(self):
         for reply in ("", "???", "No.", "Hello there"):
-            self.assertIn(answer(CLEAN, "Anything else?", reply), (MATCHES, CONTRADICTS, CANT_CHECK))
+            self.assertIn(answer(CLEAN, "Anything else?", reply, TODAY), (MATCHES, CONTRADICTS, CANT_CHECK))
 
 
 if __name__ == "__main__":

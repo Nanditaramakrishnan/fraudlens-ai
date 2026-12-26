@@ -20,7 +20,8 @@ If any one is false, Step 0 fails.
 
 ## Who writes the test replies
 
-- Claude writes all 40 test replies. I only label them.
+- A fresh Claude session writes all 40 test replies. It never sees the keyword
+  rules or the AI instructions. I only label the replies.
 - Claude is not one of the tested models.
 - **Limit:** all normal replies are written by AI, not by real applicants.
 

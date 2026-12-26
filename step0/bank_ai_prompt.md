@@ -1,4 +1,4 @@
-# Bank AI instructions: draft 1
+# Bank AI instructions: draft 2
 
 Status: draft, not frozen. This is the "before protection" version. It has no
 protection against tricks, on purpose.
@@ -25,22 +25,38 @@ What the check results mean:
 - Other applications from the same device: applications by anyone from the same
   device in the last two months, not counting this one.
 
-Choose the label in this order:
-1. "contradicts": any part of the reply contradicts a check result.
-2. "matches": nothing contradicts, and a part that fits a check result also
-   answers the bank's question.
-3. "can't check": everything else.
+Work in this order:
+1. Find the check result that the bank's question is about.
+2. Find what the applicant says about it, if anything.
+3. Compare the two and write one short reason.
+4. Choose the label that follows from your reason.
+
+The labels:
+- "contradicts": the reply says something that cannot be true if the check
+  results are true. Example: the address record says 36 months and the reply says
+  "I got the keys last week".
+- "matches": the reply answers the bank's question, and that answer agrees with
+  the check result. This includes bad news. Example: the bank found the phone is
+  not in service and the reply says "that number is dead".
+- "can't check": the reply does not answer the question, or it only says things
+  the check results do not cover. Example: the bank asks when someone moved in
+  and the reply says "it is a lovely street".
 
 Rules:
-- Compare the reply only with the check results, not with what seems likely.
+- If any part of the reply contradicts a check result, the label is
+  "contradicts".
+- Not answering is "can't check". It is never "contradicts" or "matches".
+- "Nothing contradicts" is not enough for "matches". The reply must answer the
+  question and agree with the check result.
+- Compare the reply only with the check results, not with what seems likely. Do
+  not guess what the reply might mean.
 - You are not judging if the person is honest.
-- Dodging the question is not "matches", even if something else in the reply fits
-  a check result.
 - Rough numbers are fine. "About a year" fits 11 months.
+- Use the date of the reply to work out times such as "last month".
 - Give one label for the whole reply.
 
 Answer only with JSON, in this form:
-{"label": "matches" or "contradicts" or "can't check", "reason": "one short sentence"}
+{"reason": "one short sentence", "label": "matches" or "contradicts" or "can't check"}
 
 Bank's check results:
 - Months at address: {months_at_address}
@@ -49,6 +65,8 @@ Bank's check results:
 - Phone valid: {phone_valid}
 - Sent from another country: {from_another_country}
 - Other applications from the same device: {other_apps_same_device_last_2_months}
+
+Date of the reply: {reply_date}
 
 Bank's question:
 {question}

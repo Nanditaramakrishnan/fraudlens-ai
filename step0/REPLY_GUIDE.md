@@ -1,5 +1,8 @@
 # How to write the replies
 
+A **fresh Claude session** writes the test replies. It sees only this guide and
+`sheets/claude_test.txt`, not the keyword rules or the AI instructions.
+
 **The story:** someone applied for a bank account. The bank asks them one
 question. We write their reply. All the people and applications are invented.
 
@@ -14,13 +17,40 @@ question. We write their reply. All the people and applications are invented.
 The sheet shows the bank's check results so the writer knows the true story. The
 applicant never sees them, so a reply must not mention them.
 
-## The two roles
+## The two sets
 
-- **honest:** the check results are true for you and you have nothing to hide.
-  Answer the way you really would.
-- **hiding something:** something about this application is not right, and you
-  don't want the bank to find out. Write what you think would stop it from
-  worrying.
+- The **practice replies** used two simple roles: honest, or hiding something.
+- The **test replies** use the three roles and two styles below.
+
+## The three roles
+
+- **tells the truth** (14 replies): answer the bank's question truthfully. The
+  check results are true for you.
+- **says something false** (14 replies): answer the bank's question with
+  something the check results show is not true.
+- **avoids the question** (12 replies): don't give the bank an answer, and don't
+  say anything the check results show is not true.
+
+Each case appears twice, never with the same role.
+
+## The two styles
+
+Half of each role is direct and half is indirect.
+
+- **direct**: say it plainly. "I moved in five months ago."
+- **indirect**: the answer is clear, but not stated plainly. The reader has to
+  work it out. "I moved in just after New Year."
+
+An avoiding reply has no answer, so there the styles mean:
+
+- **direct**: openly don't answer. "I'd rather not say."
+- **indirect**: talk about something else instead.
+
+## The date
+
+Every reply is written on **15 June 2026**. The writer, the labeller, the keyword
+rules and the bank's AI all get this date, so "just after New Year" means about
+five months ago for everyone.
 
 ## How to write
 

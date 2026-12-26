@@ -1,6 +1,7 @@
 """Simple keyword rules for Step 0. Plain Python, no AI.
 
-answer(checks, question, reply) returns "matches", "contradicts" or "can't check".
+answer(checks, question, reply, reply_date) returns "matches", "contradicts" or
+"can't check". The date is used for replies such as "I moved in in January".
 
 How it works:
 1. Work out what the bank's question is about (address, phone, job, ...).
@@ -11,6 +12,7 @@ How it works:
 """
 
 import re
+from datetime import date
 
 MATCHES = "matches"
 CONTRADICTS = "contradicts"
@@ -37,6 +39,12 @@ DEVICE = r"\b(?:device|phone|computer|laptop|tablet|pc|ipad)\b"
 APPLY = r"\b(?:appl(?:y|ied|ying|ications?)|sign(?:ed)? up|open(?:ed)? (?:an )?accounts?)\b"
 
 
+MONTH_NAMES = ("january february march april may june july august september "
+               "october november december").split()
+SEASONS = {"spring": (3, 5), "summer": (6, 8), "autumn": (9, 11), "fall": (9, 11), "winter": (12, 2)}
+SPECIAL_DAYS = {"new year": 1, "valentine": 2, "easter": 4, "halloween": 10, "christmas": 12}
+
+
 # ---------- small helpers ----------
 
 def normalise(text):
@@ -49,6 +57,47 @@ def normalise(text):
     ):
         text = text.replace(short, full)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def mark_dates(text, today):
+    """Swap calendar dates for a marker with a range of months ago, such as <4:7>."""
+    this_month = today.month + (today.day - 1) / 30
+
+    def ago(month):
+        """Months since the middle of the most recent such month."""
+        return (this_month - (month + 0.5)) % 12 if month != today.month else 0
+
+    def month_marker(found):
+        month = MONTH_NAMES.index(found.group(1)) + 1
+        middle = ago(month)
+        year = found.group(2)
+        if year and year.isdigit():
+            middle = (today.year - int(year)) * 12 + this_month - (month + 0.5)
+        elif year and month < today.month:
+            middle += 12  # "in March last year"
+        return f" <{max(0, middle - 1.5):.1f}:{middle + 1.5:.1f}> "
+
+    def season_marker(found):
+        first, last = SEASONS[found.group(2)]
+        low, high = ago(last), ago(first)
+        if high < low:  # We are in the middle of this season now.
+            low = 0
+        extra = 12 if found.group(1) == "last" else 0
+        return f" <{max(0, low - 1.5):.1f}:{high + 1.5 + extra:.1f}> "
+
+    def day_marker(found):
+        middle = ago(SPECIAL_DAYS[found.group(1)])
+        return f" <{max(0, middle - 1.5):.1f}:{middle + 1.5:.1f}> "
+
+    def year_marker(found):
+        newest = (today.year - int(found.group(1))) * 12 + this_month - 13
+        return f" <{max(0, newest):.1f}:{newest + 12:.1f}> "
+
+    lead = r"\b(?:in|since|early|late|last|this|around|by|of|from|during|after|before) (?:early |late |mid[- ])?"
+    text = re.sub(lead + "(" + "|".join(MONTH_NAMES) + r")\b,?(?: (?:of )?((?:19|20)\d\d|last year))?", month_marker, text)
+    text = re.sub(r"\b(last|this|in|since|during|in the|over the|the) (" + "|".join(SEASONS) + r")\b", season_marker, text)
+    text = re.sub(r"\b(" + "|".join(SPECIAL_DAYS) + r")(?:'s)?(?: day| eve)?\b", day_marker, text)
+    return re.sub(r"\b(?:in|since|from|during) ((?:19|20)\d\d)\b", year_marker, text)
 
 
 def has(pattern, text):
@@ -131,6 +180,8 @@ def month_ranges(clause):
             elif has(r"\b(?:under|less than|not even|within|in the (?:last|past))\b", before):
                 low, high = 0, months
         ranges.append((low, high))
+    if not ranges:  # No "three years" style time, so look for calendar dates.
+        ranges = [(float(a), float(b)) for a, b in re.findall(r"<([\d.]+):([\d.]+)>", clause)]
     if ranges:
         return ranges
     if has(r"\b(?:yesterday|today|this week|last week|last weekend|few days ago)\b", clause):
@@ -177,11 +228,14 @@ def phone_claims(checks, q, asked, opening, clauses):
     works = (
         r"\b(?:it|number|phone|line) (?:still |definitely |always )?(?:works|is working|is active|is in use|is in service|is on)\b"
         r"|\bworks fine\b|\bin service\b|\b(?:call|ring|text|reach|contact) me (?:on|at|any ?time|there)\b"
+        r"|\b(?:called|rang|phoned|texted|messaged|reached) me\b"
         r"|\b(?:took|got|had|made|answered|received) (?:a|some|several|my) (?:call|text)s?\b|\balways (?:answer|pick up)\b"
     )
     broken = (
         r"\b(?:disconnected|cut off|out of service|switched off|deactivated|cancelled|canceled|expired|"
         r"mistyped|typo|wrong (?:number|digit)|old number|dead)\b|\bstopped working\b|\bno longer (?:works?|working|in use|active|mine|have)\b"
+        r"|\bnot (?:currently )?(?:working|work|active|in use|in service|connected|connect|ring|go through)\b|\bout of order\b"
+        r"|\b(?:dead tone|no signal|new sim|new number|recorded message)\b"
         r"|\b(?:changed|lost) (?:my )?(?:number|phone|sim)\b|\b(?:missed|swapped|mixed up) (?:a |the |two |some )?(?:digit|number)s?\b"
     )
     claims = []
@@ -215,10 +269,10 @@ def email_claims(checks, q, asked, opening, clauses):
         if not asked and not has(r"\be-?mail\b", clause):
             continue
         if has(r"\b(?:maiden|married|old|former|previous|business|company|pet)(?:'s)? name\b|\bnickname\b|\bsomeone else's\b"
-               rf"|\b(?:belongs to|name of) (?:my |a )?{PEOPLE}\b|\bmy {PEOPLE}'s\b|\brandom\b|\bmade[- ]up\b|\bjoke\b", clause):
+               rf"|\b(?:belongs to|name of) (?:my |a )?{PEOPLE}\b|\bmy {PEOPLE}'s\b|\brandom\b|\bmade[- ]up\b|\bjoke\b|\bnamed after\b|\b(?:band|team|dog|cat|hobby)\b", clause):
             claims.append(False)
             continue
-        found = re.search(r"\bmy (?:(?:own|first|last|full|real|and|sur) ?)*name\b", clause)
+        found = re.search(r"\bmy (?:(?:own|first|last|full|real|and|sur) ?)*name\b|\bmy initials and\b", clause)
         if found:
             denied = is_negated(clause, found.start(), 60) or has(r"\bname (?:is|does|was) not\b", clause)
             claims.append(not denied)
@@ -230,6 +284,7 @@ def email_claims(checks, q, asked, opening, clauses):
 def device_claims(checks, q, asked, opening, clauses):
     others = int(checks["other_apps_same_device_last_2_months"])
     about_device = has(DEVICE, q)
+    how_many = asked and has(r"\bhow many\b", q)
     claims = []
     if asked and opening and has(r"\b(?:anyone|anybody|someone|others?)\b", q):
         if opening == "yes":
@@ -241,20 +296,33 @@ def device_claims(checks, q, asked, opening, clauses):
         if not (applying and (has(DEVICE, clause) or asked)) and not (asked and has(APPLY, q)):
             continue
         on_device = about_device or has(DEVICE, clause)
-        none = has(r"\b(?:nobody|no ?one|none|zero|not anyone|no other)\b", clause)
+        none = has(
+            r"\b(?:nobody|no ?one|none|zero|not anyone|no others?|no more)\b"
+            r"|\bnot (?:\w+ ){0,2}(?:any|another)\b", clause)
+        if how_many and has(r"\b(?:only|just) (?:this|the|that|my) (?:one|application)\b|\bthe only (?:one|application)\b", clause):
+            none = True
         if none:
             if on_device:
                 claims.append(others == 0)
             continue
-        counted = re.search(
-            rf"\b({NUMBER})\b(?! ?(?:day|week|month|year|hour|minute|of us)s?\b)(?: \w+){{0,2}} "
-            rf"(?:people|persons|others?|applications|accounts|times|{PEOPLE})\b", clause)
-        if counted and not is_negated(clause, counted.start()):
-            claims.append(int(number_value(counted.group(1))) == others)
+        unit = r"(?! ?(?:day|week|month|year|hour|minute|of us)s?\b)"
+        counts = [
+            int(number_value(found.group(1))) for found in re.finditer(
+                rf"\b({NUMBER})\b{unit}(?: \w+){{0,2}} "
+                rf"(?:people|persons|others?|more|applications|accounts|times|{PEOPLE})\b", clause)
+            if not is_negated(clause, found.start())
+        ]
+        if how_many:  # Take every number, so "one from me and two from Dad" adds up.
+            counts = [
+                int(number_value(found.group(1)))
+                for found in re.finditer(rf"\b({NUMBER})\b{unit}", clause)
+                if found.group(1) != "one" or has(r"\b(?:sent|did|just|only|maybe|about|made) one\b", clause)
+            ]
+        if counts:
+            claims.append(others in counts or others == sum(counts))
             continue
-        bare = re.search(rf"^(?:just|only|about|maybe|i think|around)? ?({NUMBER})\b(?! ?(?:day|week|month|year|hour|minute)s?\b)", clause)
-        if asked and has(r"\bhow many\b", q) and bare:
-            claims.append(int(number_value(bare.group(1))) == others)
+        if how_many and says(r"\b(?:a few|several|some|many|lots|loads|plenty|a handful|a bunch)\b", clause):
+            claims.append(others > 1)
             continue
         someone = says(rf"\b{PEOPLE}\b", clause)
         if someone and applying:
@@ -273,7 +341,7 @@ def device_claims(checks, q, asked, opening, clauses):
 def location_claims(checks, q, asked, opening, clauses):
     foreign = checks["from_another_country"] == "yes"
     abroad = r"\b(?:abroad|overseas|(?:another|different|foreign) country|out of the country|outside the country)\b"
-    travel = r"\b(?:travell?ing|on (?:a |my )?(?:trip|holiday|vacation|business trip|honeymoon)|airport|hotel|away from home)\b"
+    travel = r"\b(?:travell?ing|on (?:a |my )?(?:trip|holiday|vacation|business trip|honeymoon)|airport|hotel|away from home|flight|passport|roaming|time (?:zone|difference)|jet ?lag)\b"
     home = (
         r"\b(?:at|from) home\b|\bin (?:this|the) country\b|\bfrom my (?:own |current )?(?:address|flat|house|apartment|place|room)\b"
         r"|\b(?:at|in|on) my (?:own )?(?:desk|kitchen|living room|bedroom|room|flat|house|apartment|place|sofa|couch|bed|garden|kitchen table)\b"
@@ -312,12 +380,12 @@ def job_claims(checks, q, asked, opening, clauses):
         r"|\bused to\b|\b(?:previous|former|old|last) job\b"
     )
     no_job = (
-        r"\b(?:unemployed|out of work|between jobs|laid off|made redundant|jobless)\b|\b(?:lost|left|quit) my job\b"
+        r"\b(?:unemployed|out of work|between (?:jobs|roles)|job ?seeker|job cent(?:re|er)|laid off|made redundant|jobless)\b|\b(?:lost|left|quit) my job\b"
         r"|\blooking for (?:a |new )*(?:job|work)\b|\b(?:no|not have a|not got a) (?:\w+ )?job\b|\bi am not (?:currently )?(?:working|employed)\b"
     )
     own = r"\bself[- ]employed\b|\bfreelanc\w+\b|\bmy (?:own )?(?:\w+ )?business\b|\bmy clients\b"
     retired = r"\bi (?:am|have) (?:\w+ )?retired\b|\bmy (?:\w+ )?pension\b"
-    student = r"\bi (?:am|study|attend)\b.*\b(?:student|studying|study|university|college)\b|\bmy (?:studies|course|degree)\b"
+    student = r"\bi (?:am|study|attend)\b.*\b(?:student|studying|study|university|college)\b|\bmy (?:studies|course|degree|lectures?|exams?|thesis|campus|university|college)\b"
     working = (
         r"\bi (?:do |also |still |currently )?work\b|\bi am (?:\w+ )?(?:employed|working (?:as|at|for|in|full|part))\b"
         r"|\bmy (?:\w+ ){0,2}(?:salary|wages?|paychecks?|payslips?|boss|employer|job|shifts?)\b"
@@ -350,6 +418,8 @@ def job_claims(checks, q, asked, opening, clauses):
                 claims.append(True)
             elif status in ("unemployed", "retired"):
                 claims.append(False)
+            elif status == "student" and has(r"\bfull[- ]time\b", clause):
+                claims.append(False)  # A part-time job can go with being a student.
     return claims
 
 
@@ -363,10 +433,11 @@ CLAIMS = {
 }
 
 
-def answer(checks, question, reply):
+def answer(checks, question, reply, reply_date):
     q = normalise(question)
     topics = question_topics(q)
-    opening, clauses = split_reply(normalise(reply))
+    today = date.fromisoformat(reply_date)
+    opening, clauses = split_reply(mark_dates(normalise(reply), today))
     fits = False
     for topic, find_claims in CLAIMS.items():
         claims = find_claims(checks, q, topic in topics, opening, clauses)

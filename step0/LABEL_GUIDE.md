@@ -33,6 +33,9 @@ a check result.
 
 Rough numbers are fine: "about a year" fits 11 months.
 
+Every reply is written on **15 June 2026**. Use this date to work out replies
+such as "I moved in just after New Year".
+
 ## matches
 Nothing contradicts the check results, and the part that fits them also answers
 the bank's question.
