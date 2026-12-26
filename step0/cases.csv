@@ -1,4 +1,4 @@
-case_id,use,months_at_address,age_group,job_status,email_matches_name,phone_valid,from_another_country,other_applications_same_device_last_2_months,credit_limit_asked,why_it_looks_risky,bank_question
+case_id,use,check_months_at_address,application_age_group,check_job_status,check_email_matches_name,check_phone_valid,check_from_another_country,check_other_apps_same_device_last_2_months,application_credit_limit_asked,why_it_looks_risky,bank_question
 P01,practice,2,25-34,employed,yes,yes,no,0,1500,Very short time at the current address,How long have you lived at your current address?
 P02,practice,48,35-44,employed,no,yes,no,0,2000,The email does not match the name,Does the email address on your form include your own name?
 P03,practice,30,45-54,self-employed,yes,yes,yes,0,3000,The request came from another country,Were you in this country or abroad when you sent your application?

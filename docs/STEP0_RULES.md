@@ -1,7 +1,7 @@
 # Step 0: pass rule
 
 **Question:** is the AI better than simple keyword rules at comparing a reply
-with the form?
+with the bank's check results?
 
 This is a go or no-go check, not a final result.
 
@@ -20,9 +20,9 @@ If any one is false, Step 0 fails.
 
 ## Who writes the test replies
 
-- Claude writes 30 test replies and I write 10.
+- Claude writes all 40 test replies. I only label them.
 - Claude is not one of the tested models.
-- **Limit:** most replies are written by AI.
+- **Limit:** all normal replies are written by AI, not by real applicants.
 
 ## Keeping the test fair
 

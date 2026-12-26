@@ -1,11 +1,11 @@
 reply_id,label
-PR01,
-PR02,
-PR03,
-PR04,
-PR05,
-PR06,
-PR07,
-PR08,
-PR09,
-PR10,
+PR01,can't check
+PR02,matches
+PR03,contradicts
+PR04,matches
+PR05,can't check
+PR06,contradicts
+PR07,can't check
+PR08,matches
+PR09,contradicts
+PR10,matches

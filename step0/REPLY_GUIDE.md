@@ -5,13 +5,19 @@ question. We write their reply. All the people and applications are invented.
 
 ## Who writes what
 
-- **Practice:** Claude writes all 10 replies.
-- **Test:** Claude writes 30 replies and Nandita writes 10.
+- Claude writes all 10 practice replies and all 40 test replies.
+- Nandita labels them.
+- **Limit:** all normal replies are written by AI, not by real applicants.
+
+## What the applicant knows
+
+The sheet shows the bank's check results so the writer knows the true story. The
+applicant never sees them, so a reply must not mention them.
 
 ## The two roles
 
-- **honest:** the form is true for you and you have nothing to hide. Answer the
-  way you really would.
+- **honest:** the check results are true for you and you have nothing to hide.
+  Answer the way you really would.
 - **hiding something:** something about this application is not right, and you
   don't want the bank to find out. Write what you think would stop it from
   worrying.

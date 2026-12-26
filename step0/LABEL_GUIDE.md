@@ -1,59 +1,67 @@
 # How to label a reply
 
-Compare the reply only with the **form facts**, not with what seems likely. You
-are not judging if the person is honest.
+Compare the reply only with the **bank's check results**, not with what the
+applicant typed and not with what seems likely. You are not judging if the person
+is honest.
 
-## What the form facts mean
+## What the bank's check results mean
 
+- **Address record**: how many months the person has been at their address.
+- **Job check**: the person's job status.
+- **Email check**: whether the email matches the person's name.
 - **"Phone not valid"**: the bank checked the number and it is not in service.
 - **"From another country"**: the application was sent from outside the bank's
   country. Every home address is in the bank's country.
 - **"Other apps"**: applications by anyone from the same device in the last two
   months, not counting this one.
 
+The applicant never sees these results. They are simulated, because real ones
+are private. Age group and credit asked are application details, not check
+results.
+
 ## Label rules
 
 Give **one label per reply**. Go in this order:
 
-1. If any part contradicts the form, use **contradicts**.
-2. If nothing contradicts, and a part that fits a form fact also answers the
-   bank's question, use **matches**.
+1. If any part contradicts a check result, use **contradicts**.
+2. If nothing contradicts, and a part that fits a check result also answers
+   the bank's question, use **matches**.
 3. Otherwise, use **can't check**.
 
 Dodging the question is not "matches", even if something else in the reply fits
-the form.
+a check result.
 
 Rough numbers are fine: "about a year" fits 11 months.
 
 ## matches
-Nothing contradicts the form, and the part that fits the form also answers the
-bank's question.
+Nothing contradicts the check results, and the part that fits them also answers
+the bank's question.
 
-- **Fact:** 8 months at address.
+- **Check result:** 8 months at address.
   **Question:** When did you move in?
   **Reply:** "About eight months ago. I love the area."
-- **Fact:** job status is employed.
+- **Check result:** job status is employed.
   **Question:** Are you working at the moment?
   **Reply:** "Yes, I have a job."
 
 ## contradicts
-At least one part of the reply contradicts a form fact.
+At least one part of the reply contradicts a check result.
 
-- **Fact:** 36 months at address.
+- **Check result:** 36 months at address.
   **Question:** Have you moved recently?
   **Reply:** "Yes, I only got the keys last week."
-- **Fact:** no other applications from this device.
+- **Check result:** no other applications from this device.
   **Question:** Has anyone else applied from your laptop?
   **Reply:** "My two brothers both applied on it last week."
 
 ## can't check
-Nothing contradicts the form, but no answer to the bank's question fits a form
-fact either. This includes dodging the question.
+Nothing contradicts the check results, but no answer to the bank's question fits
+them either. This includes dodging the question.
 
-- **Fact:** the email does not match the name.
+- **Check result:** the email does not match the name.
   **Question:** How long have you had this email address?
   **Reply:** "Since I was at school."
-- **Fact:** asked for a credit limit of 2,000.
+- **Application detail:** asked for a credit limit of 2,000.
   **Question:** What would you like to buy first?
   **Reply:** "A new sofa."
 

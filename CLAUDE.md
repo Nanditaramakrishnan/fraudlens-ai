@@ -12,10 +12,17 @@
 - Use only invented people. Never use real names or personal details.
 - Warn me before anything costs money.
 
-## What the form facts mean
+## What the bank's check results mean
 
+- **Address record**: how many months the person has been at their address.
+- **Job check**: the person's job status.
+- **Email check**: whether the email matches the person's name.
 - **"Phone not valid"**: the bank checked the number and it is not in service.
 - **"From another country"**: the application was sent from outside the bank's
   country. Every home address is in the bank's country.
 - **"Other apps"**: applications by anyone from the same device in the last two
   months, not counting this one.
+
+The applicant never sees these results. They are simulated, because real ones
+are private. Age group and credit asked are application details, not check
+results.
