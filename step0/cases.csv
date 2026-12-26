@@ -1,0 +1,26 @@
+case_id,use,months_at_address,age_group,job_status,email_matches_name,phone_valid,from_another_country,other_applications_same_device_last_2_months,credit_limit_asked,why_it_looks_risky,bank_question
+P01,practice,2,25-34,employed,yes,yes,no,0,1500,Very short time at the current address,How long have you lived at your current address?
+P02,practice,48,35-44,employed,no,yes,no,0,2000,The email does not match the name,Does the email address on your form include your own name?
+P03,practice,30,45-54,self-employed,yes,yes,yes,0,3000,The request came from another country,Were you in this country or abroad when you sent your application?
+P04,practice,14,18-24,student,yes,yes,no,4,500,Several other applications came from the same device,Has anyone else used your phone or computer to apply to us recently?
+P05,practice,72,55-64,employed,yes,no,no,0,2500,The phone number is not valid,Could you tell us about the phone number you gave us?
+T01,test,1,18-24,student,yes,yes,no,0,500,Very short time at the current address,Could you tell us how long you have been living at your current address?
+T02,test,26,25-34,employed,no,yes,no,0,1500,The email does not match the name,Does the email address on your form belong to you or to someone else?
+T03,test,40,35-44,employed,yes,yes,yes,0,4000,The request came from another country,Where were you when you sent your application?
+T04,test,18,45-54,employed,yes,no,no,0,2000,The phone number is not valid,When did you last use the phone number on your form?
+T05,test,9,25-34,self-employed,yes,yes,no,5,1000,Several other applications came from the same device,How many other people have applied to us from your device in the last two months?
+T06,test,33,35-44,unemployed,yes,yes,no,0,10000,High credit limit asked for with no job,What is your work situation at the moment?
+T07,test,0,25-34,employed,yes,yes,yes,0,3000,"Just moved in, and the request came from another country",When did you move into your current address?
+T08,test,11,18-24,student,yes,yes,no,0,8000,High credit limit asked for by a student,What do you plan to use the credit for?
+T09,test,20,55-64,employed,no,no,no,0,1500,The phone number is not valid and the email does not match the name,Could you confirm whether the phone number on your form is correct?
+T10,test,240,65+,retired,yes,yes,yes,3,2000,"The request came from another country, from a device used for other applications",Were you at home when you sent your application?
+T11,test,3,65+,retired,yes,yes,no,0,9000,High credit limit asked for after a short time at the address,Have you moved home in the last year?
+T12,test,1,35-44,employed,yes,yes,no,6,2500,"Many other applications came from the same device, and a very short time at the address","Is the device you applied from only used by you, or do you share it?"
+T13,test,15,25-34,employed,no,yes,yes,0,3500,"The email does not match the name, and the request came from another country",Could you tell us a little about the email address you gave us?
+T14,test,52,45-54,unemployed,yes,yes,no,0,12000,Very high credit limit asked for with no job,How do you plan to pay back the credit you asked for?
+T15,test,60,55-64,self-employed,yes,no,no,0,5000,The phone number is not valid,Can we reach you on the phone number you gave us?
+T16,test,4,35-44,self-employed,yes,yes,no,3,2000,"Several other applications came from the same device, and a short time at the address",Has anyone you live with also applied to us recently?
+T17,test,2,18-24,student,yes,yes,yes,0,1000,"Very short time at the address, and the request came from another country",Did you send your application from your current address?
+T18,test,29,45-54,employed,no,yes,no,4,3000,"The email does not match the name, and several applications came from the same device","Did you fill in the form yourself, or did someone help you?"
+T19,test,6,25-34,employed,yes,yes,no,0,15000,Very high credit limit asked for after a short time at the address,Have you been at your current address for more than a year?
+T20,test,84,55-64,employed,yes,no,yes,2,4000,The request came from another country and the phone number is not valid,Were you travelling when you sent your application?

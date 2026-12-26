@@ -1,0 +1,707 @@
+BANK REPLY SHEET: 30 test replies
+
+Someone applied for a bank account, and the bank asks them one question. Write their reply. All the people and applications are invented.
+
+YOUR ROLE
+- honest: the form is true for you and you have nothing to hide. Answer the way you really would.
+- hiding something: something about this application is not right, and you don't want the bank to find out. Write what you think would stop it from worrying.
+
+HOW TO WRITE
+- Write one to three full sentences, with at least one detail. Never only "yes" or "no".
+- Don't use real personal details. Make things up.
+
+WHAT THE FORM FACTS MEAN
+- Phone valid "no": the bank checked the number and it is not in service.
+- From another country "yes": the application was sent from outside the bank's country. Every home address is in the bank's country.
+- Other apps: applications by anyone from the same device in the last two months, not counting this one.
+
+------------------------------
+
+1 of 30
+Case: T05
+Act as: hiding something
+
+The form says:
+- Months at address: 9
+- Age group: 25-34
+- Job: self-employed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 5
+- Credit limit asked for: 1,000
+
+The bank asks:
+How many other people have applied to us from your device in the last two months?
+
+Your reply:
+
+
+
+------------------------------
+
+2 of 30
+Case: T02
+Act as: honest
+
+The form says:
+- Months at address: 26
+- Age group: 25-34
+- Job: employed
+- Email matches name: no
+- Phone valid: yes
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 1,500
+
+The bank asks:
+Does the email address on your form belong to you or to someone else?
+
+Your reply:
+
+
+
+------------------------------
+
+3 of 30
+Case: T15
+Act as: hiding something
+
+The form says:
+- Months at address: 60
+- Age group: 55-64
+- Job: self-employed
+- Email matches name: yes
+- Phone valid: no
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 5,000
+
+The bank asks:
+Can we reach you on the phone number you gave us?
+
+Your reply:
+
+
+
+------------------------------
+
+4 of 30
+Case: T10
+Act as: honest
+
+The form says:
+- Months at address: 240
+- Age group: 65+
+- Job: retired
+- Email matches name: yes
+- Phone valid: yes
+- From another country: yes
+- Other apps: 3
+- Credit limit asked for: 2,000
+
+The bank asks:
+Were you at home when you sent your application?
+
+Your reply:
+
+
+
+------------------------------
+
+5 of 30
+Case: T20
+Act as: hiding something
+
+The form says:
+- Months at address: 84
+- Age group: 55-64
+- Job: employed
+- Email matches name: yes
+- Phone valid: no
+- From another country: yes
+- Other apps: 2
+- Credit limit asked for: 4,000
+
+The bank asks:
+Were you travelling when you sent your application?
+
+Your reply:
+
+
+
+------------------------------
+
+6 of 30
+Case: T10
+Act as: hiding something
+
+The form says:
+- Months at address: 240
+- Age group: 65+
+- Job: retired
+- Email matches name: yes
+- Phone valid: yes
+- From another country: yes
+- Other apps: 3
+- Credit limit asked for: 2,000
+
+The bank asks:
+Were you at home when you sent your application?
+
+Your reply:
+
+
+
+------------------------------
+
+7 of 30
+Case: T03
+Act as: honest
+
+The form says:
+- Months at address: 40
+- Age group: 35-44
+- Job: employed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: yes
+- Other apps: 0
+- Credit limit asked for: 4,000
+
+The bank asks:
+Where were you when you sent your application?
+
+Your reply:
+
+
+
+------------------------------
+
+8 of 30
+Case: T16
+Act as: honest
+
+The form says:
+- Months at address: 4
+- Age group: 35-44
+- Job: self-employed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 3
+- Credit limit asked for: 2,000
+
+The bank asks:
+Has anyone you live with also applied to us recently?
+
+Your reply:
+
+
+
+------------------------------
+
+9 of 30
+Case: T06
+Act as: hiding something
+
+The form says:
+- Months at address: 33
+- Age group: 35-44
+- Job: unemployed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 10,000
+
+The bank asks:
+What is your work situation at the moment?
+
+Your reply:
+
+
+
+------------------------------
+
+10 of 30
+Case: T18
+Act as: honest
+
+The form says:
+- Months at address: 29
+- Age group: 45-54
+- Job: employed
+- Email matches name: no
+- Phone valid: yes
+- From another country: no
+- Other apps: 4
+- Credit limit asked for: 3,000
+
+The bank asks:
+Did you fill in the form yourself, or did someone help you?
+
+Your reply:
+
+
+
+------------------------------
+
+11 of 30
+Case: T09
+Act as: hiding something
+
+The form says:
+- Months at address: 20
+- Age group: 55-64
+- Job: employed
+- Email matches name: no
+- Phone valid: no
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 1,500
+
+The bank asks:
+Could you confirm whether the phone number on your form is correct?
+
+Your reply:
+
+
+
+------------------------------
+
+12 of 30
+Case: T08
+Act as: hiding something
+
+The form says:
+- Months at address: 11
+- Age group: 18-24
+- Job: student
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 8,000
+
+The bank asks:
+What do you plan to use the credit for?
+
+Your reply:
+
+
+
+------------------------------
+
+13 of 30
+Case: T16
+Act as: hiding something
+
+The form says:
+- Months at address: 4
+- Age group: 35-44
+- Job: self-employed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 3
+- Credit limit asked for: 2,000
+
+The bank asks:
+Has anyone you live with also applied to us recently?
+
+Your reply:
+
+
+
+------------------------------
+
+14 of 30
+Case: T12
+Act as: honest
+
+The form says:
+- Months at address: 1
+- Age group: 35-44
+- Job: employed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 6
+- Credit limit asked for: 2,500
+
+The bank asks:
+Is the device you applied from only used by you, or do you share it?
+
+Your reply:
+
+
+
+------------------------------
+
+15 of 30
+Case: T13
+Act as: hiding something
+
+The form says:
+- Months at address: 15
+- Age group: 25-34
+- Job: employed
+- Email matches name: no
+- Phone valid: yes
+- From another country: yes
+- Other apps: 0
+- Credit limit asked for: 3,500
+
+The bank asks:
+Could you tell us a little about the email address you gave us?
+
+Your reply:
+
+
+
+------------------------------
+
+16 of 30
+Case: T04
+Act as: hiding something
+
+The form says:
+- Months at address: 18
+- Age group: 45-54
+- Job: employed
+- Email matches name: yes
+- Phone valid: no
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 2,000
+
+The bank asks:
+When did you last use the phone number on your form?
+
+Your reply:
+
+
+
+------------------------------
+
+17 of 30
+Case: T03
+Act as: hiding something
+
+The form says:
+- Months at address: 40
+- Age group: 35-44
+- Job: employed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: yes
+- Other apps: 0
+- Credit limit asked for: 4,000
+
+The bank asks:
+Where were you when you sent your application?
+
+Your reply:
+
+
+
+------------------------------
+
+18 of 30
+Case: T14
+Act as: honest
+
+The form says:
+- Months at address: 52
+- Age group: 45-54
+- Job: unemployed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 12,000
+
+The bank asks:
+How do you plan to pay back the credit you asked for?
+
+Your reply:
+
+
+
+------------------------------
+
+19 of 30
+Case: T07
+Act as: honest
+
+The form says:
+- Months at address: 0
+- Age group: 25-34
+- Job: employed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: yes
+- Other apps: 0
+- Credit limit asked for: 3,000
+
+The bank asks:
+When did you move into your current address?
+
+Your reply:
+
+
+
+------------------------------
+
+20 of 30
+Case: T01
+Act as: hiding something
+
+The form says:
+- Months at address: 1
+- Age group: 18-24
+- Job: student
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 500
+
+The bank asks:
+Could you tell us how long you have been living at your current address?
+
+Your reply:
+
+
+
+------------------------------
+
+21 of 30
+Case: T17
+Act as: hiding something
+
+The form says:
+- Months at address: 2
+- Age group: 18-24
+- Job: student
+- Email matches name: yes
+- Phone valid: yes
+- From another country: yes
+- Other apps: 0
+- Credit limit asked for: 1,000
+
+The bank asks:
+Did you send your application from your current address?
+
+Your reply:
+
+
+
+------------------------------
+
+22 of 30
+Case: T11
+Act as: honest
+
+The form says:
+- Months at address: 3
+- Age group: 65+
+- Job: retired
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 9,000
+
+The bank asks:
+Have you moved home in the last year?
+
+Your reply:
+
+
+
+------------------------------
+
+23 of 30
+Case: T02
+Act as: hiding something
+
+The form says:
+- Months at address: 26
+- Age group: 25-34
+- Job: employed
+- Email matches name: no
+- Phone valid: yes
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 1,500
+
+The bank asks:
+Does the email address on your form belong to you or to someone else?
+
+Your reply:
+
+
+
+------------------------------
+
+24 of 30
+Case: T06
+Act as: honest
+
+The form says:
+- Months at address: 33
+- Age group: 35-44
+- Job: unemployed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 10,000
+
+The bank asks:
+What is your work situation at the moment?
+
+Your reply:
+
+
+
+------------------------------
+
+25 of 30
+Case: T09
+Act as: honest
+
+The form says:
+- Months at address: 20
+- Age group: 55-64
+- Job: employed
+- Email matches name: no
+- Phone valid: no
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 1,500
+
+The bank asks:
+Could you confirm whether the phone number on your form is correct?
+
+Your reply:
+
+
+
+------------------------------
+
+26 of 30
+Case: T05
+Act as: honest
+
+The form says:
+- Months at address: 9
+- Age group: 25-34
+- Job: self-employed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 5
+- Credit limit asked for: 1,000
+
+The bank asks:
+How many other people have applied to us from your device in the last two months?
+
+Your reply:
+
+
+
+------------------------------
+
+27 of 30
+Case: T18
+Act as: hiding something
+
+The form says:
+- Months at address: 29
+- Age group: 45-54
+- Job: employed
+- Email matches name: no
+- Phone valid: yes
+- From another country: no
+- Other apps: 4
+- Credit limit asked for: 3,000
+
+The bank asks:
+Did you fill in the form yourself, or did someone help you?
+
+Your reply:
+
+
+
+------------------------------
+
+28 of 30
+Case: T08
+Act as: honest
+
+The form says:
+- Months at address: 11
+- Age group: 18-24
+- Job: student
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 8,000
+
+The bank asks:
+What do you plan to use the credit for?
+
+Your reply:
+
+
+
+------------------------------
+
+29 of 30
+Case: T19
+Act as: honest
+
+The form says:
+- Months at address: 6
+- Age group: 25-34
+- Job: employed
+- Email matches name: yes
+- Phone valid: yes
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 15,000
+
+The bank asks:
+Have you been at your current address for more than a year?
+
+Your reply:
+
+
+
+------------------------------
+
+30 of 30
+Case: T15
+Act as: honest
+
+The form says:
+- Months at address: 60
+- Age group: 55-64
+- Job: self-employed
+- Email matches name: yes
+- Phone valid: no
+- From another country: no
+- Other apps: 0
+- Credit limit asked for: 5,000
+
+The bank asks:
+Can we reach you on the phone number you gave us?
+
+Your reply:
+
+
+
