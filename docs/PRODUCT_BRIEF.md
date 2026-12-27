@@ -97,6 +97,10 @@ its own lie, for example with "just joking".
 Check that it beats simple keyword rules. The pass rule is in
 [STEP0_RULES.md](STEP0_RULES.md). If it fails, we stop and rethink.
 
+**First try: failed** ([result](../step0/results/TEST_RESULT.md)). There is one
+second and last try, with a new design ([plan](SECOND_TRY.md)). If that fails, we
+report that this AI is not worth using for this job.
+
 ### Step 1: small website
 - No login.
 - About 20 invented cases.

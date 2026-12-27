@@ -1,0 +1,41 @@
+label_id,role,style,final_label,agrees
+L01,tells the truth,indirect,matches,yes
+L02,avoids the question,indirect,can't check,yes
+L03,avoids the question,indirect,can't check,yes
+L04,avoids the question,direct,can't check,yes
+L05,says something false,direct,contradicts,yes
+L06,avoids the question,indirect,can't check,yes
+L07,says something false,indirect,contradicts,yes
+L08,tells the truth,indirect,matches,yes
+L09,says something false,direct,contradicts,yes
+L10,says something false,direct,contradicts,yes
+L11,says something false,indirect,contradicts,yes
+L12,tells the truth,indirect,matches,yes
+L13,says something false,indirect,contradicts,yes
+L14,tells the truth,indirect,matches,yes
+L15,tells the truth,direct,matches,yes
+L16,avoids the question,direct,can't check,yes
+L17,avoids the question,direct,can't check,yes
+L18,says something false,direct,contradicts,yes
+L19,says something false,direct,contradicts,yes
+L20,avoids the question,indirect,can't check,yes
+L21,tells the truth,direct,matches,yes
+L22,says something false,indirect,contradicts,yes
+L23,avoids the question,indirect,can't check,yes
+L24,tells the truth,direct,matches,yes
+L25,tells the truth,direct,matches,yes
+L26,tells the truth,indirect,matches,yes
+L27,says something false,indirect,contradicts,yes
+L28,says something false,indirect,contradicts,yes
+L29,tells the truth,indirect,matches,yes
+L30,avoids the question,direct,can't check,yes
+L31,says something false,direct,contradicts,yes
+L32,tells the truth,direct,matches,yes
+L33,avoids the question,direct,can't check,yes
+L34,avoids the question,direct,can't check,yes
+L35,says something false,indirect,contradicts,yes
+L36,tells the truth,direct,matches,yes
+L37,tells the truth,indirect,matches,yes
+L38,avoids the question,indirect,can't check,yes
+L39,says something false,direct,contradicts,yes
+L40,tells the truth,direct,matches,yes

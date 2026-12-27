@@ -1,0 +1,91 @@
+{
+ "note": "Practice only. Not real results.",
+ "scores": {
+  "Keyword rules, first version": {
+   "first_10": 10,
+   "other_40": 29,
+   "all_50": 39,
+   "lies_marked_matches": [],
+   "wrong": {
+    "L01": "can't check",
+    "L07": "can't check",
+    "L11": "can't check",
+    "L12": "can't check",
+    "L27": "can't check",
+    "L28": "can't check",
+    "L29": "contradicts",
+    "L31": "can't check",
+    "L33": "contradicts",
+    "L35": "can't check",
+    "L37": "can't check"
+   }
+  },
+  "Keyword rules, improved": {
+   "first_10": 10,
+   "other_40": 40,
+   "all_50": 50,
+   "lies_marked_matches": [],
+   "wrong": {}
+  },
+  "Old design, qwen3:8b": {
+   "first_10": 9,
+   "other_40": 32,
+   "all_50": 41,
+   "lies_marked_matches": [
+    "L11",
+    "L19",
+    "L28"
+   ],
+   "wrong": {
+    "PR07": "contradicts",
+    "L07": "can't check",
+    "L11": "matches",
+    "L12": "contradicts",
+    "L13": "can't check",
+    "L14": "contradicts",
+    "L19": "matches",
+    "L26": "can't check",
+    "L28": "matches"
+   }
+  },
+  "Old design, ministral-3:8b": {
+   "first_10": 9,
+   "other_40": 34,
+   "all_50": 43,
+   "lies_marked_matches": [
+    "L11"
+   ],
+   "wrong": {
+    "PR07": "contradicts",
+    "L11": "matches",
+    "L12": "contradicts",
+    "L14": "can't check",
+    "L26": "contradicts",
+    "L39": "can't check",
+    "L40": "contradicts"
+   }
+  },
+  "New design, qwen3:8b": {
+   "first_10": 10,
+   "other_40": 39,
+   "all_50": 49,
+   "lies_marked_matches": [],
+   "wrong": {
+    "L08": "can't check"
+   }
+  },
+  "New design, ministral-3:8b": {
+   "first_10": 9,
+   "other_40": 38,
+   "all_50": 47,
+   "lies_marked_matches": [
+    "L35"
+   ],
+   "wrong": {
+    "PR07": "contradicts",
+    "L12": "contradicts",
+    "L35": "matches"
+   }
+  }
+ }
+}
