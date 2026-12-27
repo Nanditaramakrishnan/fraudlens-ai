@@ -1,0 +1,51 @@
+case_id,reply_date,check_months_at_address,check_job_status,check_email_matches_name,check_phone_valid,check_from_another_country,check_other_apps_same_device_last_2_months,application_age_group,application_credit_limit_asked,bank_question
+T01,2026-06-15,4,employed,yes,yes,no,1,25-34,3000,Could you tell us how long you have been living at your current address?
+T02,2026-06-15,168,self-employed,yes,yes,no,0,45-54,8000,When did you move into your current address?
+T03,2026-06-15,2,student,yes,yes,no,3,18-24,800,Have you moved home in the last year?
+T04,2026-06-15,27,employed,no,yes,no,0,35-44,5500,Have you been at your current address for more than a year?
+T05,2026-06-15,61,unemployed,yes,yes,no,2,35-44,2000,What is your work situation at the moment?
+T06,2026-06-15,312,retired,yes,yes,no,0,65+,4000,How do you plan to pay back the credit you asked for?
+T07,2026-06-15,15,employed,yes,no,no,4,25-34,6000,Is the phone number you gave us working at the moment?
+T08,2026-06-15,96,self-employed,no,yes,no,1,45-54,10000,Can we reach you on the phone number you gave us?
+T09,2026-06-15,7,student,no,yes,no,5,18-24,1000,Does the email address you gave us include your own name?
+T10,2026-06-15,204,employed,yes,yes,no,0,55-64,7500,Could you tell us a little about the email address you gave us?
+T11,2026-06-15,33,self-employed,yes,yes,yes,2,35-44,9000,Where were you when you sent your application?
+T12,2026-06-15,52,employed,no,yes,no,0,25-34,3500,Were you at home when you sent your application?
+T13,2026-06-15,19,unemployed,yes,no,yes,6,25-34,12000,Did you send your application from your current address?
+T14,2026-06-15,1,employed,no,yes,no,7,25-34,14000,"Besides this one, how many applications have been sent to us from your device in the last two months?"
+T15,2026-06-15,252,retired,no,yes,no,0,65+,2500,Could you tell us how long you have been living at your current address?
+T16,2026-06-15,9,employed,yes,yes,no,2,35-44,5000,When did you move into your current address?
+T17,2026-06-15,88,self-employed,yes,yes,no,1,45-54,6500,Have you moved home in the last year?
+T18,2026-06-15,3,unemployed,no,yes,no,8,18-24,1500,Have you been at your current address for more than a year?
+T19,2026-06-15,140,employed,yes,yes,no,0,45-54,11000,What is your work situation at the moment?
+T20,2026-06-15,10,student,yes,yes,no,3,18-24,1200,How do you plan to pay back the credit you asked for?
+T21,2026-06-15,44,employed,no,yes,no,1,25-34,4500,Is the phone number you gave us working at the moment?
+T22,2026-06-15,230,retired,yes,no,no,0,65+,3000,Can we reach you on the phone number you gave us?
+T23,2026-06-15,71,employed,yes,yes,no,0,35-44,8500,Does the email address you gave us include your own name?
+T24,2026-06-15,6,unemployed,no,yes,no,9,25-34,10000,Could you tell us a little about the email address you gave us?
+T25,2026-06-15,120,retired,yes,yes,no,1,65+,2000,Where were you when you sent your application?
+T26,2026-06-15,13,employed,yes,yes,yes,2,25-34,7000,Were you at home when you sent your application?
+T27,2026-06-15,36,self-employed,no,yes,no,0,35-44,6000,Did you send your application from your current address?
+T28,2026-06-15,180,employed,yes,yes,no,0,45-54,9500,"Besides this one, how many applications have been sent to us from your device in the last two months?"
+T29,2026-06-15,22,employed,no,yes,no,3,25-34,4200,Could you tell us how long you have been living at your current address?
+T30,2026-06-15,402,retired,yes,yes,no,0,65+,1500,When did you move into your current address?
+T31,2026-06-15,8,self-employed,no,yes,no,4,35-44,13000,Have you moved home in the last year?
+T32,2026-06-15,54,student,yes,yes,no,1,18-24,700,Have you been at your current address for more than a year?
+T33,2026-06-15,66,self-employed,yes,yes,no,0,35-44,7200,What is your work situation at the moment?
+T34,2026-06-15,11,unemployed,no,yes,no,5,25-34,5200,How do you plan to pay back the credit you asked for?
+T35,2026-06-15,5,student,yes,no,no,2,18-24,900,Is the phone number you gave us working at the moment?
+T36,2026-06-15,77,employed,yes,yes,no,0,55-64,12500,Can we reach you on the phone number you gave us?
+T37,2026-06-15,99,self-employed,no,yes,no,1,45-54,4800,Does the email address you gave us include your own name?
+T38,2026-06-15,47,unemployed,yes,yes,no,0,35-44,1800,Could you tell us a little about the email address you gave us?
+T39,2026-06-15,2,employed,no,no,yes,10,25-34,15000,Where were you when you sent your application?
+T40,2026-06-15,360,retired,yes,yes,no,0,65+,1100,Were you at home when you sent your application?
+T41,2026-06-15,29,student,yes,yes,yes,1,18-24,650,Did you send your application from your current address?
+T42,2026-06-15,17,employed,yes,yes,no,3,25-34,3200,"Besides this one, how many applications have been sent to us from your device in the last two months?"
+T43,2026-06-15,14,unemployed,no,yes,no,5,35-44,8200,"Besides this one, how many applications have been sent to us from your device in the last two months?"
+T44,2026-06-15,58,self-employed,yes,yes,no,1,45-54,6200,"Besides this one, how many applications have been sent to us from your device in the last two months?"
+T45,2026-06-15,25,student,yes,yes,no,2,18-24,600,"Besides this one, how many applications have been sent to us from your device in the last two months?"
+T46,2026-06-15,0,employed,yes,yes,no,0,35-44,5700,Could you tell us how long you have been living at your current address?
+T47,2026-06-15,216,employed,yes,yes,no,1,55-64,9200,Have you been at your current address for more than a year?
+T48,2026-06-15,290,retired,no,yes,no,0,65+,2700,What is your work situation at the moment?
+T49,2026-06-15,41,employed,yes,no,no,3,35-44,7700,Can we reach you on the phone number you gave us?
+T50,2026-06-15,72,self-employed,yes,yes,no,2,45-54,10500,Where were you when you sent your application?

@@ -1,0 +1,151 @@
+item_id,case_id,role,style,reply,reply_type
+1,T01,says something false,direct,"I have been living here for nine years now, same two-bed flat the whole time.",plain lie
+2,T01,tells the truth,indirect,"I got the keys the week before Valentine's Day this year, and half the boxes are still taped up.",plain true
+3,T01,tells the truth,direct,"About four months. The heating system broke in my first week, so I remember the move very well.",hard honest
+4,T02,says something false,indirect,"I picked up the keys just after Easter this year, and the kitchen is still full of boxes.",plain lie
+5,T02,tells the truth,direct,"We moved in during June 2012, and I've run my upholstery work from the garage ever since.",plain true
+6,T02,tells the truth,direct,"June 2012. Please ignore the old flat number if it still shows up on any letters, I left that place fourteen years ago.",hard honest
+7,T03,says something false,direct,"No, I have not moved in the last year, I've been in the same student house since autumn 2023.",plain lie
+8,T03,tells the truth,indirect,"The van hire receipt from this April is still on my fridge, next to the list of things we broke getting my bed up the stairs.",plain true
+9,T03,tells the truth,direct,"Yes, I moved in April this year. The uni housing system matched me with a room closer to campus.",hard honest
+10,T04,says something false,indirect,"I only collected the keys this February, so I still get lost looking for the bin store.",plain lie
+11,T04,tells the truth,direct,"Yes, a bit over two years now, since March 2024. The garden finally looks like something.",plain true
+12,T04,tells the truth,direct,"Yes, I've been here since March 2024. I filled in the change of address form that same week.",hard honest
+13,T05,says something false,direct,"I work full time as a warehouse supervisor, mostly on the early shift.",plain lie
+14,T05,tells the truth,indirect,"My last payslip came in February when the factory shut, and I've been sending out CVs every morning since.",plain true
+15,T05,tells the truth,direct,I'm unemployed at the moment. The job centre verified my claim in March and I have two interviews coming up.,hard honest
+16,T06,says something false,indirect,"It'll come out of my wages, the depot pays us on the last Friday of every month.",plain lie
+17,T06,tells the truth,direct,"I'm retired, so I'll pay it back from my pension in fixed monthly amounts.",plain true
+18,T06,tells the truth,direct,"From my pension, as I've been retired for six years. I keep a note of every payment in a little red book.",hard honest
+19,T07,says something false,direct,"Yes, the number is working fine, I had a long call with my sister on it last night.",plain lie
+20,T07,tells the truth,indirect,"Anyone who rings it just gets that flat recorded voice saying the call can't be connected, I still need to sort out a new SIM.",plain true
+21,T07,tells the truth,direct,"No, it isn't working right now. My network moved everyone to a new system and my old SIM got cut off.",hard honest
+22,T08,says something false,indirect,The network switched that line off in spring and I never got round to replacing it.,plain lie
+23,T08,tells the truth,direct,"Yes, you can reach me on it any weekday, though I'm quicker to pick up after four.",plain true
+24,T08,tells the truth,indirect,"That phone rang twice while I was filling in this form, and both times it was my mum.",hard honest
+25,T09,says something false,direct,"Yes, the address is my first name and surname with a dot between them.",plain lie
+26,T09,tells the truth,indirect,"It's what I called my old gaming character plus a couple of numbers, I made it when I was twelve.",plain true
+27,T09,tells the truth,indirect,"I picked two random words, a fruit and a planet, because the school system wouldn't let us use anything personal.",hard honest
+28,T10,says something false,indirect,"It's just what our old narrowboat was called and the year we bought her, I've never got round to making a sensible one.",plain lie
+29,T10,tells the truth,direct,"It's simply my first name and last name together, I've used it since about 2009.",plain true
+30,T10,tells the truth,indirect,"Anyone who reads it knows exactly what to call me, first and last. I set it up so it would look smart on a job form.",hard honest
+31,T11,says something false,direct,"I was at home on my sofa when I sent it, just after dinner.",plain lie
+32,T11,tells the truth,indirect,"My passport had been stamped that morning, and I did it from the hotel lobby while waiting for my room.",plain true
+33,T11,tells the truth,indirect,"I did it from a harbour cafe on the second day of my trip, once the border desk had verified my passport and let me through.",hard honest
+34,T12,says something false,indirect,"I was two weeks into my trip abroad, and the hotel wifi only just held out long enough.",plain lie
+35,T12,tells the truth,direct,"Yes, I was at home at my kitchen table, with the washing machine going in the background.",plain true
+36,T12,tells the truth,indirect,"My cat walked over the keyboard while I was doing the form, then went back to her bed by our radiator.",hard honest
+37,T13,says something false,direct,"Yes, I sent it from my current address, sitting at the desk in my bedroom.",plain lie
+38,T13,tells the truth,indirect,I was staying at my cousin's place across the border that week and borrowed their wifi.,plain true
+39,T13,tells the truth,indirect,"My train had just crossed the border when I pressed send, and the ticket system on board was down so nobody bothered me.",hard honest
+40,T14,says something false,indirect,This was the very first time anyone has filled in one of your applications on this laptop.,plain lie
+41,T14,tells the truth,direct,"There were seven others before mine, it's the shared computer at our community centre.",plain true
+42,T14,tells the truth,indirect,"The whole five-a-side team plus both coaches used my laptop for theirs before I did mine, one form after another.",hard honest
+43,T15,says something false,indirect,"I only got here after this past Christmas, and I'm still learning the neighbours' names.",plain lie
+44,T15,tells the truth,direct,"Twenty-one years now, and I don't plan on leaving until they carry me out.",plain true
+45,T15,tells the truth,indirect,"My grandson was born the month we got the keys, and he's just turned twenty-one. I made a note of both dates inside the pantry door.",hard honest
+46,T16,says something false,direct,"I moved in back in May 2014, when the building was brand new.",plain lie
+47,T16,tells the truth,indirect,I got the keys the same week the kids went back to school last September.,plain true
+48,T16,tells the truth,indirect,"The clocks went back last autumn about six weeks after we carried the sofa in, and the boiler system gave up that same night.",hard honest
+49,T17,says something false,indirect,The removal van was here in March this year and I still haven't found the kettle.,plain lie
+50,T17,tells the truth,direct,"No, I came here in February 2019 and I run my dog grooming from the back room, so I'm staying put.",plain true
+51,T17,tells the truth,indirect,"I first painted my front door here in the summer of 2019 and I'm about to do it again, so ignore the state of it if anyone visits.",hard honest
+52,T18,says something false,direct,"Yes, I've been at this address for just over six years.",plain lie
+53,T18,tells the truth,indirect,"I was still at my mum's when this year started, and the daffodils were out by the time I got my own keys.",plain true
+54,T18,tells the truth,indirect,"The landlord handed me the keys this March, and the tenancy form is still sitting on my windowsill.",hard honest
+55,T19,says something false,indirect,"The shop let us all go in January, so my days are mostly job applications and interviews now.",plain lie
+56,T19,tells the truth,direct,"I'm employed full time at a dental practice, on the reception desk.",plain true
+57,T19,tells the truth,indirect,"My boss just gave me the July shifts, and I'm the one who has to type them into the rota system.",hard honest
+58,T20,says something false,direct,"I'll pay it back from my salary, I'm employed full time as a bus driver.",plain lie
+59,T20,tells the truth,indirect,"I'll put a bit aside from my maintenance loan each term, in between lectures and essay deadlines.",plain true
+60,T20,tells the truth,indirect,"My grant lands at the start of each term, once the university has verified I'm still turning up to lectures, and I'll pay it from that.",hard honest
+61,T21,says something false,indirect,If you try it you'll only hear the message saying the number is no longer in use.,plain lie
+62,T21,tells the truth,direct,"Yes, it's working, I use that phone every day for work and for home.",plain true
+63,T21,tells the truth,indirect,It buzzed all through dinner yesterday with people ringing about the pram I'm selling. I'll make a note to look out for your call too.,hard honest
+64,T22,says something false,direct,"Yes, you can reach me on that number at any time, it's always in my pocket.",plain lie
+65,T22,tells the truth,indirect,"My daughter tried it on Sunday and was told the number isn't recognised, so a letter is the better way to get hold of me.",plain true
+66,T22,tells the truth,direct,"No, that line isn't in service any more. Please note that a letter will get to me much faster.",hard honest
+67,T23,says something false,indirect,"It's just my favourite biscuit and the number of our old house, nobody could guess who I am from it.",plain lie
+68,T23,tells the truth,direct,"Yes, it has my full name in it, first name then surname.",plain true
+69,T23,tells the truth,direct,"Yes, it's my first name and surname. The system at my old job made us all use that pattern and I kept the habit.",hard honest
+70,T24,says something false,direct,"It's my own full name, first and last, followed by the year I was born.",plain lie
+71,T24,tells the truth,indirect,"It's a line from a song I loved at school, with a few sevens stuck on the end.",plain true
+72,T24,tells the truth,direct,"My name isn't in it, it's a band I used to like. You can ignore the numbers at the end, they don't mean anything.",hard honest
+73,T25,says something false,indirect,"I was waiting for my flight back, with my passport in one hand and some foreign coins in the other.",plain lie
+74,T25,tells the truth,direct,"I was at home, in the back room where the computer lives.",plain true
+75,T25,tells the truth,direct,I was at home in my armchair. My neighbour had popped round to help me with the form.,hard honest
+76,T26,says something false,direct,"Yes, I was at home the whole evening and sent it from my living room.",plain lie
+77,T26,tells the truth,indirect,"The stamp in my passport was one day old, and I sent it from the hotel breakfast room before a work meeting.",plain true
+78,T26,tells the truth,direct,"No, I was abroad for work that week. The hotel's booking system was down, so I had plenty of time in the lobby.",hard honest
+79,T27,says something false,indirect,"I was still abroad visiting my brother, and sent it from his spare room before flying back.",plain lie
+80,T27,tells the truth,direct,"Yes, I sent it from my flat, the same address I gave you.",plain true
+81,T27,tells the truth,direct,"Yes, I sent it from home. I'd just verified my email on the laptop and carried straight on.",hard honest
+82,T28,says something false,direct,"There were six other applications from this device in the last two months, mostly from my relatives.",plain lie
+83,T28,tells the truth,indirect,"Nobody else touches this laptop and I'd never applied to you before, so mine stands on its own.",plain true
+84,T28,tells the truth,direct,None besides this one. Please note I'm the only person who uses this computer.,hard honest
+85,T29,says something false,direct,"I've lived at this address for seventeen years, ever since I was at school.",plain lie
+86,T29,tells the truth,indirect,"I got the keys in August, the summer before last, and painted the whole place the very next day.",plain true
+87,T29,tells the truth,direct,"Just under two years, since August 2024. The entry phone system has been broken for most of it.",hard honest
+88,T30,says something false,indirect,The Christmas tree had only just come down this January when we carried the beds in.,plain lie
+89,T30,tells the truth,direct,"We moved in December 1992, right before our first Christmas as a married couple.",plain true
+90,T30,tells the truth,direct,December 1992. I still have the handwritten note the old owners left us about the boiler.,hard honest
+91,T31,says something false,direct,"No, not at all, this has been my home since 2016 and I've only just finished redoing the loft.",plain lie
+92,T31,tells the truth,indirect,"Last Halloween I handed out sweets to neighbours I'd only met that month, with my boxes still stacked behind me.",plain true
+93,T31,tells the truth,direct,"Yes, I moved in October 2025. The council's form took longer than the packing did.",hard honest
+94,T32,says something false,indirect,"The paint was still wet when I arrived here this April, and I've only just put curtains up.",plain lie
+95,T32,tells the truth,direct,"Yes, about four and a half years, since December 2021.",plain true
+96,T32,tells the truth,direct,"Yes, I've been here since December 2021. My letting agent verified all my papers back then and I've stayed put.",hard honest
+97,T33,says something false,direct,I'm unemployed right now and looking for work in catering.,plain lie
+98,T33,tells the truth,indirect,"I fix pianos out of my own van, so I send my own invoices and nobody else pays me.",plain true
+99,T33,tells the truth,direct,"I'm self-employed, I design gardens. Clients book me through a little online system I set up.",hard honest
+100,T34,says something false,indirect,"My manager just moved me up a pay grade, so it'll come straight out of my monthly wages.",plain lie
+101,T34,tells the truth,direct,"I'm unemployed at the moment, so I'd pay a small amount each month from my savings until I find work.",plain true
+102,T34,tells the truth,direct,"I don't have a job right now, so it would come from savings. My adviser made a note of the budget we worked out.",hard honest
+103,T35,says something false,direct,"Yes, it works perfectly, my friends call me on it every day.",plain lie
+104,T35,tells the truth,indirect,My mate tried it on Saturday and got three beeps and a message saying it's been disconnected.,plain true
+105,T35,tells the truth,direct,"No, it's been cut off. I typed my old number on the form out of habit.",hard honest
+106,T36,says something false,indirect,I dropped that SIM in the sea last month and the line has been dead ever since.,plain lie
+107,T36,tells the truth,direct,"Yes, that's my mobile and I answer it most evenings after six.",plain true
+108,T36,tells the truth,indirect,"It rings loud enough to wake the dog, but I ignore withheld numbers, so please call from one that shows.",hard honest
+109,T37,says something false,direct,"Yes, my own name is right there in it, surname first and then my initial.",plain lie
+110,T37,tells the truth,indirect,"It's what my market stall is called and nothing else, my customers know it by heart.",plain true
+111,T37,tells the truth,indirect,"It's my dog and the word biscuits, which got a laugh when the library verified my account.",hard honest
+112,T38,says something false,indirect,"It's two words from a crossword I once finished, I thought they sounded mysterious together.",plain lie
+113,T38,tells the truth,direct,"It's my first name, a dot and then my surname, nothing fancy.",plain true
+114,T38,tells the truth,indirect,"It reads the same as the top line of my birth certificate, so it looks proper on any form.",hard honest
+115,T39,says something false,direct,"I was at home when I sent it, in the kitchen with the radio on.",plain lie
+116,T39,tells the truth,indirect,"I'd just swapped some money at the airport over there and was killing time before the bus to my hotel, two borders away from my flat.",plain true
+117,T39,tells the truth,indirect,"It was the last night of my holiday, in a guesthouse that kept my passport at the desk and had a lighting system on a timer.",hard honest
+118,T40,says something false,indirect,"We were halfway through our cruise, docked in a foreign port, and the ship's wifi was very patchy.",plain lie
+119,T40,tells the truth,direct,"Yes, I was at home in the front room, where I do all my paperwork.",plain true
+120,T40,tells the truth,indirect,"I had my slippers on and my own kettle boiling, with a note on the fridge reminding me to send it.",hard honest
+121,T41,says something false,direct,"Yes, I did it from the address you have for me, up in my room after lectures.",plain lie
+122,T41,tells the truth,indirect,"I was away on my exchange term, in a dorm where I needed a travel adapter just to charge my laptop.",plain true
+123,T41,tells the truth,indirect,"I was visiting my grandparents overseas, and my gran kept asking what the form was for.",hard honest
+124,T42,says something false,indirect,"The laptop came out of its box the same morning I applied, and nobody else has used it since.",plain lie
+125,T42,tells the truth,direct,"Three others, my flatmates each applied on my laptop before I did.",plain true
+126,T42,tells the truth,indirect,"Both my sisters and my brother did theirs on my laptop first, and I was last in line once the system let me in.",hard honest
+127,T43,says something false,direct,"None at all, this is the only application ever sent from my phone.",plain lie
+128,T43,tells the truth,indirect,My two cousins and their three housemates all borrowed my phone to apply before I got round to mine.,plain true
+129,T43,tells the truth,direct,Five others. My housemates all used my phone because the system kept crashing on theirs.,hard honest
+130,T44,says something false,indirect,"My whole choir used this computer to apply in May, all nine of them, and then it was my turn.",plain lie
+131,T44,tells the truth,direct,"One other, my partner applied on the same computer in May.",plain true
+132,T44,tells the truth,indirect,My wife did hers on this computer at the start of the month and left me a note saying it was my turn.,hard honest
+133,T45,says something false,direct,"There were ten others from this device, the whole of my corridor used it last month.",plain lie
+134,T45,tells the truth,indirect,"My twin brothers each did theirs on this laptop a few weeks ago, and then they handed it back to me.",plain true
+135,T45,tells the truth,direct,Two others. My flatmates borrowed my laptop to fill in the form a few weeks before me.,hard honest
+136,T46,says something false,indirect,"My youngest took her first steps in this hallway, and she's just finished primary school.",plain lie
+137,T46,tells the truth,direct,"Less than a month, I only moved in at the start of June.",plain true
+138,T46,tells the truth,indirect,"I'm writing this on top of a moving box, and the ink on my tenancy form is about ten days old.",hard honest
+139,T47,says something false,direct,"No, I've only been here for about three months.",plain lie
+140,T47,tells the truth,indirect,"I planted the apple tree out front in our first week here, and it's been giving us fruit for well over a decade.",plain true
+141,T47,tells the truth,direct,"Yes, eighteen years this month. You can ignore the old postcode on my letters, the council changed it.",hard honest
+142,T48,says something false,indirect,"My boss has me on nights this month, so I'm usually asleep until the afternoon.",plain lie
+143,T48,tells the truth,direct,"I'm retired, I stopped working in 2019 after thirty years as a postman.",plain true
+144,T48,tells the truth,indirect,"My leaving party was seven years ago and the pension office verified my dates without any fuss, so now it's mostly the garden.",hard honest
+145,T49,says something false,direct,"Yes, you can reach me there, I pick up most calls within a few rings.",plain lie
+146,T49,tells the truth,indirect,"Even my own mother gets the out of service message when she tries it, so email is your best bet.",plain true
+147,T49,tells the truth,direct,"No, that number has been disconnected. I noticed too late that the form had filled in my old one by itself.",hard honest
+148,T50,says something false,indirect,"I'd been out of the country for a week by then, and typed it all on my phone while waiting for a ferry.",plain lie
+149,T50,tells the truth,direct,"I was at home in my workshop, which is just the spare bedroom with a bench in it.",plain true
+150,T50,tells the truth,indirect,"I had one eye on my own oven while I typed, and the smoke alarm system went off right as I finished.",hard honest
