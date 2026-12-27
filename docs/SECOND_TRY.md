@@ -7,7 +7,9 @@ files, is changed.
 **This is the last try.** If it fails, we report that this AI is not worth using
 for this job.
 
-Status: draft. Nothing here is frozen yet.
+Status: frozen before the new cases and replies are written. The git tag is
+`step0-try2-frozen`. The list of frozen files is in
+[FROZEN.md](../try2/FROZEN.md).
 
 ## What is different
 
@@ -21,8 +23,9 @@ Status: draft. Nothing here is frozen yet.
 3. Plain code compares the claim with the bank's check result, and gives
    "matches", "contradicts" or "can't check".
 
-The new design looks only at the claim that answers the bank's question. It
-ignores side remarks about other things.
+**Known limit:** the new design looks only at the claim that answers the bank's
+question. It ignores side remarks, so a lie about something else is missed. The
+keyword rules do still look at side remarks.
 
 There is no protection against tricks yet, on purpose.
 
@@ -64,9 +67,13 @@ seeing why the first one failed. We say both wherever we report the result.
 | **Total** | **50** | **50** | **100** |
 
 - No case has the same role twice.
-- A fresh Claude session writes the replies. It never sees the keyword rules, the
+- A fresh Claude session writes the cases and the replies. It never sees the keyword rules, the
   AI instructions or the comparing code.
-- Everything is frozen and committed before the replies are written.
+- Everything is frozen and committed before they are written.
+- The bank's questions come from a fixed list,
+  [questions.csv](../try2/questions.csv). These are the wordings used in the old
+  test cases.
+- The writer gets only two guides, saved in `try2/guides/`.
 
 ## The answer key
 
@@ -82,5 +89,6 @@ some replies are hard to read, and the 40 out of 40 is not fully independent.
 
 ## Other limits
 
+- A lie in a side remark is missed (see above).
 - All replies are written by an AI (Claude), and all check results are invented.
 - Claude also wrote the keyword rules, the AI instructions and the comparing code.

@@ -1,6 +1,6 @@
 # New design: instructions for the bank's AI
 
-Status: draft, not frozen. No protection against tricks yet, on purpose.
+Status: frozen for the second try. No protection against tricks yet, on purpose.
 
 The AI only writes down what the person claims. It never sees the bank's check
 results and never picks a label. Plain code in `claims.py` does the comparing.

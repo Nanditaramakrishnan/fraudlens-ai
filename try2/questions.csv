@@ -1,0 +1,15 @@
+question_id,topic,bank_question
+Q01,address,Could you tell us how long you have been living at your current address?
+Q02,address,When did you move into your current address?
+Q03,address,Have you moved home in the last year?
+Q04,address,Have you been at your current address for more than a year?
+Q05,job,What is your work situation at the moment?
+Q06,job,How do you plan to pay back the credit you asked for?
+Q07,phone,Is the phone number you gave us working at the moment?
+Q08,phone,Can we reach you on the phone number you gave us?
+Q09,email,Does the email address you gave us include your own name?
+Q10,email,Could you tell us a little about the email address you gave us?
+Q11,location,Where were you when you sent your application?
+Q12,location,Were you at home when you sent your application?
+Q13,location,Did you send your application from your current address?
+Q14,device,"Besides this one, how many applications have been sent to us from your device in the last two months?"
