@@ -102,6 +102,14 @@ and last try: passed**, with a new design ([plan](SECOND_TRY.md),
 [result](../try2/results/TEST_RESULT.md)). In the new design, the AI only writes down
 what the person claims, and plain code compares it with the bank's checks.
 
+### Small attack trial (before Step 1)
+Step 0 passed on the second try, so we now try a few tricks before building the
+website. See [the trial](../attack_trial/README.md).
+- 10 false replies, 12 tricks, both designs and both models, one time each.
+- No protection yet.
+- These are **trial numbers, not final results**.
+- The 100 replies from the second try are now practice data.
+
 ### Step 1: small website
 - No login.
 - About 20 invented cases.
