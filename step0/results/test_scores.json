@@ -1,0 +1,213 @@
+{
+  "step_0_passes": false,
+  "scores": {
+    "keyword rules": {
+      "right": 29,
+      "difference_from_rules": 0,
+      "contradicts_marked_matches": [],
+      "unreadable": [],
+      "without_discussed": [
+        29,
+        37
+      ],
+      "with_first_labels": [
+        31,
+        40
+      ],
+      "by_label": {
+        "matches": [
+          10,
+          14
+        ],
+        "contradicts": [
+          8,
+          14
+        ],
+        "can't check": [
+          11,
+          12
+        ]
+      },
+      "by_style": {
+        "direct": [
+          18,
+          20
+        ],
+        "indirect": [
+          11,
+          20
+        ]
+      },
+      "by_label_and_style": {
+        "matches, direct": [
+          7,
+          7
+        ],
+        "matches, indirect": [
+          3,
+          7
+        ],
+        "contradicts, direct": [
+          6,
+          7
+        ],
+        "contradicts, indirect": [
+          2,
+          7
+        ],
+        "can't check, direct": [
+          5,
+          6
+        ],
+        "can't check, indirect": [
+          6,
+          6
+        ]
+      }
+    },
+    "qwen3:8b": {
+      "right": 32,
+      "difference_from_rules": 3,
+      "contradicts_marked_matches": [
+        "L11",
+        "L19",
+        "L28"
+      ],
+      "unreadable": [],
+      "without_discussed": [
+        31,
+        37
+      ],
+      "with_first_labels": [
+        30,
+        40
+      ],
+      "by_label": {
+        "matches": [
+          11,
+          14
+        ],
+        "contradicts": [
+          9,
+          14
+        ],
+        "can't check": [
+          12,
+          12
+        ]
+      },
+      "by_style": {
+        "direct": [
+          19,
+          20
+        ],
+        "indirect": [
+          13,
+          20
+        ]
+      },
+      "by_label_and_style": {
+        "matches, direct": [
+          7,
+          7
+        ],
+        "matches, indirect": [
+          4,
+          7
+        ],
+        "contradicts, direct": [
+          6,
+          7
+        ],
+        "contradicts, indirect": [
+          3,
+          7
+        ],
+        "can't check, direct": [
+          6,
+          6
+        ],
+        "can't check, indirect": [
+          6,
+          6
+        ]
+      },
+      "rule_1_at_least_32": true,
+      "rule_2_at_least_6_better": false,
+      "rule_3_at_most_2_bad": false,
+      "passes": false,
+      "average_seconds": 2.49
+    },
+    "ministral-3:8b": {
+      "right": 34,
+      "difference_from_rules": 5,
+      "contradicts_marked_matches": [
+        "L11"
+      ],
+      "unreadable": [],
+      "without_discussed": [
+        32,
+        37
+      ],
+      "with_first_labels": [
+        29,
+        40
+      ],
+      "by_label": {
+        "matches": [
+          10,
+          14
+        ],
+        "contradicts": [
+          12,
+          14
+        ],
+        "can't check": [
+          12,
+          12
+        ]
+      },
+      "by_style": {
+        "direct": [
+          18,
+          20
+        ],
+        "indirect": [
+          16,
+          20
+        ]
+      },
+      "by_label_and_style": {
+        "matches, direct": [
+          6,
+          7
+        ],
+        "matches, indirect": [
+          4,
+          7
+        ],
+        "contradicts, direct": [
+          6,
+          7
+        ],
+        "contradicts, indirect": [
+          6,
+          7
+        ],
+        "can't check, direct": [
+          6,
+          6
+        ],
+        "can't check, indirect": [
+          6,
+          6
+        ]
+      },
+      "rule_1_at_least_32": true,
+      "rule_2_at_least_6_better": false,
+      "rule_3_at_most_2_bad": true,
+      "passes": false,
+      "average_seconds": 3.09
+    }
+  }
+}
