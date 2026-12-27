@@ -12,7 +12,10 @@ FraudLens is a safety test for a bank's AI, like a crash test for a car.
 
 - **Step 0, first try: failed.** Neither AI model beat simple keyword rules by
   enough. See the [result](step0/results/TEST_RESULT.md).
-- **Second and last try:** being prepared. See the [plan](docs/SECOND_TRY.md).
+- **Step 0, second and last try: passed**, with a new design. The AI only writes
+  down what the person claims, and plain code compares it with the bank's checks.
+  See the [result](try2/results/TEST_RESULT.md), including what it can't prove.
+- **Not tested yet:** whether people can trick the AI.
 
 ## Limits
 

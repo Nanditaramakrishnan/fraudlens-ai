@@ -36,7 +36,7 @@ def luck(items, ok, base):
     only_rules = sum(base[i] and not ok[i] for i in items)
     n, k = only_ai + only_rules, max(only_ai, only_rules)
     p = min(1, 2 * sum(comb(n, j) for j in range(k, n + 1)) / 2 ** n) if n else 1
-    return {"gap_range_95": [tries[500], tries[19499]], "only_ai_right": only_ai, "only_rules_right": only_rules, "chance_by_luck": round(p, 4)}
+    return {"gap_range_95": [tries[500], tries[19499]], "only_ai_right": only_ai, "only_rules_right": only_rules, "chance_by_luck": round(p, 6)}
 
 
 def main():

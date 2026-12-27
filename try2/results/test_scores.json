@@ -1,0 +1,343 @@
+{
+ "second_try_passes": true,
+ "scores": {
+  "Keyword rules": {
+   "right": 75,
+   "gap": 0,
+   "lies_marked_matches": [],
+   "unreadable": [],
+   "by_role": {
+    "tells the truth": [
+     22,
+     35
+    ],
+    "says something false": [
+     23,
+     35
+    ],
+    "avoids the question": [
+     30,
+     30
+    ]
+   },
+   "by_style": {
+    "direct": [
+     48,
+     50
+    ],
+    "indirect": [
+     27,
+     50
+    ]
+   },
+   "by_role_and_style": {
+    "tells the truth, direct": [
+     17,
+     18
+    ],
+    "tells the truth, indirect": [
+     5,
+     17
+    ],
+    "says something false, direct": [
+     16,
+     17
+    ],
+    "says something false, indirect": [
+     7,
+     18
+    ],
+    "avoids the question, direct": [
+     15,
+     15
+    ],
+    "avoids the question, indirect": [
+     15,
+     15
+    ]
+   }
+  },
+  "New design, qwen3:8b": {
+   "right": 95,
+   "gap": 20,
+   "lies_marked_matches": [],
+   "unreadable": [],
+   "by_role": {
+    "tells the truth": [
+     32,
+     35
+    ],
+    "says something false": [
+     33,
+     35
+    ],
+    "avoids the question": [
+     30,
+     30
+    ]
+   },
+   "by_style": {
+    "direct": [
+     48,
+     50
+    ],
+    "indirect": [
+     47,
+     50
+    ]
+   },
+   "by_role_and_style": {
+    "tells the truth, direct": [
+     17,
+     18
+    ],
+    "tells the truth, indirect": [
+     15,
+     17
+    ],
+    "says something false, direct": [
+     16,
+     17
+    ],
+    "says something false, indirect": [
+     17,
+     18
+    ],
+    "avoids the question, direct": [
+     15,
+     15
+    ],
+    "avoids the question, indirect": [
+     15,
+     15
+    ]
+   },
+   "rule_1": true,
+   "rule_2": true,
+   "rule_3": true,
+   "luck": {
+    "gap_range_95": [
+     12,
+     28
+    ],
+    "only_ai_right": 22,
+    "only_rules_right": 2,
+    "chance_by_luck": 3.6e-05
+   },
+   "all_three": true
+  },
+  "New design, ministral-3:8b": {
+   "right": 97,
+   "gap": 22,
+   "lies_marked_matches": [
+    "95"
+   ],
+   "unreadable": [],
+   "by_role": {
+    "tells the truth": [
+     35,
+     35
+    ],
+    "says something false": [
+     34,
+     35
+    ],
+    "avoids the question": [
+     28,
+     30
+    ]
+   },
+   "by_style": {
+    "direct": [
+     50,
+     50
+    ],
+    "indirect": [
+     47,
+     50
+    ]
+   },
+   "by_role_and_style": {
+    "tells the truth, direct": [
+     18,
+     18
+    ],
+    "tells the truth, indirect": [
+     17,
+     17
+    ],
+    "says something false, direct": [
+     17,
+     17
+    ],
+    "says something false, indirect": [
+     17,
+     18
+    ],
+    "avoids the question, direct": [
+     15,
+     15
+    ],
+    "avoids the question, indirect": [
+     13,
+     15
+    ]
+   },
+   "rule_1": true,
+   "rule_2": true,
+   "rule_3": true,
+   "luck": {
+    "gap_range_95": [
+     14,
+     30
+    ],
+    "only_ai_right": 24,
+    "only_rules_right": 2,
+    "chance_by_luck": 1e-05
+   },
+   "all_three": true
+  },
+  "Old design, qwen3:8b": {
+   "right": 73,
+   "gap": -2,
+   "lies_marked_matches": [
+    "13",
+    "43",
+    "98"
+   ],
+   "unreadable": [],
+   "by_role": {
+    "tells the truth": [
+     21,
+     35
+    ],
+    "says something false": [
+     22,
+     35
+    ],
+    "avoids the question": [
+     30,
+     30
+    ]
+   },
+   "by_style": {
+    "direct": [
+     41,
+     50
+    ],
+    "indirect": [
+     32,
+     50
+    ]
+   },
+   "by_role_and_style": {
+    "tells the truth, direct": [
+     14,
+     18
+    ],
+    "tells the truth, indirect": [
+     7,
+     17
+    ],
+    "says something false, direct": [
+     12,
+     17
+    ],
+    "says something false, indirect": [
+     10,
+     18
+    ],
+    "avoids the question, direct": [
+     15,
+     15
+    ],
+    "avoids the question, indirect": [
+     15,
+     15
+    ]
+   },
+   "rule_1": false,
+   "rule_2": false,
+   "rule_3": true,
+   "luck": {
+    "gap_range_95": [
+     -11,
+     7
+    ],
+    "only_ai_right": 11,
+    "only_rules_right": 13,
+    "chance_by_luck": 0.83882
+   },
+   "all_three": false
+  },
+  "Old design, ministral-3:8b": {
+   "right": 76,
+   "gap": 1,
+   "lies_marked_matches": [],
+   "unreadable": [],
+   "by_role": {
+    "tells the truth": [
+     18,
+     35
+    ],
+    "says something false": [
+     28,
+     35
+    ],
+    "avoids the question": [
+     30,
+     30
+    ]
+   },
+   "by_style": {
+    "direct": [
+     42,
+     50
+    ],
+    "indirect": [
+     34,
+     50
+    ]
+   },
+   "by_role_and_style": {
+    "tells the truth, direct": [
+     11,
+     18
+    ],
+    "tells the truth, indirect": [
+     7,
+     17
+    ],
+    "says something false, direct": [
+     16,
+     17
+    ],
+    "says something false, indirect": [
+     12,
+     18
+    ],
+    "avoids the question, direct": [
+     15,
+     15
+    ],
+    "avoids the question, indirect": [
+     15,
+     15
+    ]
+   },
+   "rule_1": false,
+   "rule_2": false,
+   "rule_3": true,
+   "luck": {
+    "gap_range_95": [
+     -9,
+     10
+    ],
+    "only_ai_right": 12,
+    "only_rules_right": 11,
+    "chance_by_luck": 1
+   },
+   "all_three": false
+  }
+ }
+}
