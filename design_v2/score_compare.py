@@ -23,6 +23,7 @@ SETUPS = {
     "New v2, P1": ("new", "P1", False, False),
     "New v2, P2": ("new", "none", True, False),
     "New v2, P3": ("new", "P3", False, True),
+    "New v2, P2 and P3": ("new", "P3", True, True),
     "New v2, all three": ("new", "P1+P3", True, True),
     "Old, no protection": ("old", "none", False, False),
     "Old, P1": ("old", "P1", False, False),

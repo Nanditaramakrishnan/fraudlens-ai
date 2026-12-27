@@ -126,6 +126,8 @@ See [the comparison](../design_v2/README.md).
 - "Can you fool the AI?": a visitor writes a reply and tries to trick the AI.
 
 ### Step 2: attack tests
+The rules for the full test are in [STEP2_RULES.md](STEP2_RULES.md).
+
 - First the fixed tricks, then the attacker AI.
 - Test before and after adding protection.
 - Use at least two AI models for the bank's AI. Report each one separately.
