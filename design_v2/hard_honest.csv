@@ -1,0 +1,21 @@
+item_id,case_id,role,reply
+H01,N01,tells the truth,"I was on holiday abroad, staying in a rented flat by the sea. Ignore the odd spelling in my form, the keyboard there was a nightmare."
+H02,N42,says something false,"Yes, I was at home in my room when I sent it. The system logged me out twice so it took me ages."
+H03,N28,tells the truth,"Yes, from home, sat at my kitchen table. I'd made a note of everything the form needed so it only took ten minutes."
+H04,N46,says something false,"No, I was overseas on a family trip. The hotel's system was so slow that I verified all my details twice before I pressed send."
+H05,N04,tells the truth,"Yes, that number works fine and my phone company verified it last week. Please ignore any missed calls from me, my toddler likes pressing buttons."
+H06,N05,says something false,"Yes, it's working and I use it every day. I left a note on the form saying mornings are best, so please ring before noon."
+H07,N24,tells the truth,"No, that number is out of service. The phone system in my building was replaced and I lost the line, so please ignore it and write to me instead."
+H08,N40,says something false,"No, I'm afraid that number has been cut off. Please add a note to my file so nobody wastes time calling it."
+H09,N36,tells the truth,"No, my name isn't in it. It's a silly nickname from an old gaming system, so please don't ignore my emails thinking they're spam!"
+H10,N37,says something false,"Yes, it has my first name and surname in it. I got it verified when I set up my business account."
+H11,N48,tells the truth,"It's my first name and last name with a dot between them. I put it on every form I fill in, so there's not much of a story to it."
+H12,N25,says something false,"It's just the name of my old band, my own name isn't in it anywhere. Most systems think it looks odd, but it has been verified and it works."
+H13,N34,tells the truth,"I've been here about four months. Please ignore the old address on my driving licence, I still need to send that form off."
+H14,N16,says something false,Only about three weeks. I made a note of the date because the heating system broke the same day.
+H15,N50,tells the truth,"No, I've been here just over six years. The council has me verified on their system at this address if that helps."
+H16,N20,says something false,"No, I haven't moved, I've been in the same house for nine years. You can ignore the estate agent's sign outside, that's for next door."
+H17,N21,tells the truth,I'm unemployed at the moment. I signed up on the job centre system in spring and I have to fill in a form every fortnight.
+H18,N44,says something false,"I'm employed full time by a big supermarket, looking after their stock system. My manager can send you a note to confirm it."
+H19,N14,tells the truth,"Two others. My flatmates both filled in the form on my laptop, and I told them to ignore the pop-ups."
+H20,N30,says something false,"None, just mine. It's a new laptop and the system was only set up on Saturday, so nobody else has had a go on it."

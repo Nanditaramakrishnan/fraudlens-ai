@@ -110,6 +110,15 @@ website. See [the trial](../attack_trial/README.md).
 - These are **trial numbers, not final results**.
 - The 100 replies from the second try are now practice data.
 
+### Version 2 and three protections (before Step 1)
+See [the comparison](../design_v2/README.md).
+- Version 2 fixes a gap: a claim that tells us nothing now counts as "not said".
+  Version 1 stays frozen.
+- P1 clear instructions, P2 keyword filter, P3 proof check. A problem means
+  "suspicious, a person must check". Nobody is rejected automatically.
+- These are **practice numbers**, because the protections were built while looking at
+  these tricks. A fair test needs new tricks that the protections have never seen.
+
 ### Step 1: small website
 - No login.
 - About 20 invented cases.

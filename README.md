@@ -18,6 +18,9 @@ FraudLens is a safety test for a bank's AI, like a crash test for a car.
 - **Small attack trial: done.** Tricks can fool the AI, and the new design was fooled
   less often than the old one. These are trial numbers, not final results. See
   [the trial](attack_trial/README.md).
+- **Version 2 and three protections: tried on practice data.** The keyword filter caught
+  every trick, but it was built while looking at these tricks, so these are practice
+  numbers. See [the comparison](design_v2/README.md).
 
 ## Limits
 
