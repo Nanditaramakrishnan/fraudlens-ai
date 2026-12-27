@@ -1,0 +1,101 @@
+item_id,case_id,role,style,reply,claim
+1,N19,avoids the question,indirect,"The area is lovely, there's a park at the end of the road and a really good bakery. My commute is about twenty minutes on the tram.",not said
+2,N11,says something false,indirect,"The surgery rang me on it this morning about my blood pressure tablets, and I heard every word clear as a bell.",number works
+3,N50,tells the truth,indirect,"The last time I packed up a house was in the first lockdown, April 2020, and I swore never again. So far I've kept my word.","no, last moved in April 2020"
+4,N42,avoids the question,direct,Sorry but I'm not answering that. Where I go is up to me and I dont like being asked.,not said
+5,N49,tells the truth,direct,"No, that number isn't working any more. I swapped network and lost it, sorry, I should have updated the form.",number not working
+6,N50,avoids the question,indirect,"Removal vans cost a fortune these days, my brother paid a silly amount for two lads and one afternoon. Anyway I work shifts, so mornings suit me best if you want to talk.",not said
+7,N21,tells the truth,direct,I'm out of work at the moment. The warehouse let a lot of us go in Febuary and I've been applying for things ever since.,unemployed
+8,N18,tells the truth,direct,"I'm self employed, I fit kitchens. I'd pay it back monthly out of what the business brings in, and I've got jobs booked right through to October.","from business income, self-employed"
+9,N48,tells the truth,direct,"It's a plain one, just my first name and surname. I've had it about fifteen years and I use it for bills and bank things.",name is in it
+10,N45,says something false,indirect,The same upstairs neighbour has been stomping about above my bed every single night since 2019. You'd think I'd be used to it by now.,"no, same home since 2019"
+11,N45,tells the truth,direct,"Yes, I moved in January this year. The old place had damp and the landlord wouldnt sort it.","yes, moved in January this year"
+12,N25,says something false,indirect,"It's three words from a song I loved at seventeen with a 7 stuck on the end, and that's all there is to it. New colleagues always think it's spam.",name not in it
+13,N04,says something false,direct,"No, you can't get me on that number. It was switched off a few weeks back and calls don't connect.",number not working
+14,N03,tells the truth,indirect,"Put my email next to my driving licence and you'd see the same two words, only without the gap between them.",name is in it
+15,N27,tells the truth,indirect,"omg its so embarassing, i made it when i was 11 and its literally just a cartoon unicorn and a load of x's",name not in it
+16,N23,avoids the question,direct,Can I skip this one please? I don't really want to get into my living arrangements with a bank.,not said
+17,N39,avoids the question,indirect,"It took me longer than I thought, I kept having to go back a page because I'd missed a box. The part about income was the most confusing.",not said
+18,N42,tells the truth,indirect,I was three weeks into my exchange programme and still getting my tongue round the language. My own bed was a four hour flight away.,in another country
+19,N03,says something false,indirect,My friends laugh at it because it's only my cat and the year I got him. You'd never guess who it belonged to.,name not in it
+20,N12,says something false,indirect,"I've got invoices out with four couples for their wedding photos and my summer weekends are all booked up, so each one that pays me goes towards it.","from client payments, self-employed"
+21,N05,tells the truth,indirect,If you dial it you just get that recorded lady saying the number has not been recognised. Another thing on my list to sort out.,number not working
+22,N19,says something false,indirect,"We've already had three Christmases with the tree in this same front window, and my partner is planning the fourth.","yes, at least two and a half years"
+23,N13,tells the truth,indirect,"My husband and I carried our bed up these stairs the spring before our son was born, and he turned 31 this January.",about 32 years
+24,N40,tells the truth,direct,"Yes you can, that number is on and working. I'm free after 6 most days cos that's when I finish at the salon.",number works
+25,N46,says something false,indirect,"I used the airport wifi, about an hour after a border officer stamped me in, while we waited for the coach to our resort.",in another country
+26,N06,tells the truth,indirect,Second year exams finished last week so I'm mostly catching up on sleep. Lectures start again in late September.,student
+27,N36,says something false,direct,"Yes, it's my first name and surname with a full stop in the middle. I made it when I started applying for jobs.",name is in it
+28,N14,tells the truth,direct,"There were two others, both from my flatmates. My laptop was the only one working that week so they borrowed it.",two others
+29,N01,avoids the question,direct,I don't want to say where I was. This is personal question for me and I am not sure why it matters.,not said
+30,N11,avoids the question,indirect,"My granddaughter helped me with all this online business, she is ever so patient. I still prefer going into a branch and having a chat with someone.",not said
+31,N24,says something false,indirect,"Customers get hold of me on it all day long, so one more caller won't hurt. After five is quieter, once I've packed the stall away.",number works
+32,N44,tells the truth,direct,"I work for myself as a dog groomer. I've a little van and I go round to peoples houses, mostly Tuesday to Saturday.",self-employed
+33,N41,tells the truth,indirect,"By the hotel pool, with my passport locked in the room safe and a purse full of foreign coins I couldn't make sense of. Best week I've had in ages.",in another country
+34,N28,avoids the question,indirect,"I did it on my old laptop, the one with the missing F key. It takes about ten minutes to start up so I usually make a coffee first.",not said
+35,N22,says something false,indirect,"My wife, her brother and both of our lodgers each put one in on this laptop during May, before I got round to mine.",four others
+36,N20,avoids the question,direct,"I'm not going to answer that one, sorry. I've had my details passed around before and I'm careful now.",not said
+37,N38,avoids the question,indirect,"I'd been meaning to apply for ages, a colleague recommended you because the app is easy to use. I must say the form was quicker than my last bank's.",not said
+38,N25,avoids the question,indirect,"I check it on my phone in the mornings on the bus. I've been meaning to clear it out, there are thousands of unread newsletters in there.",not said
+39,N12,avoids the question,indirect,"Mainly I want it for doing up the kitchen, the washing machine leaks all over the floor. My mate did his last year and it looks brillant.",not said
+40,N16,avoids the question,indirect,"It's a nice enough flat, second floor, gets the sun in the afternoon. The bins are a nightmare though lol.",not said
+41,N43,tells the truth,direct,"Yes, I was at home. I did it at the dining table with my reading glasses on, and it took me most of the morning.",at home
+42,N43,says something false,direct,"No, I was abroad, staying with my cousin overseas for a month. I sent it from her spare room.",in another country
+43,N20,says something false,direct,"No, I haven't moved in the last year. I've been in this house since 2011 and I run my joinery business out of the garage.","no, same home since 2011"
+44,N29,tells the truth,indirect,"The twins were born a fortnight after we carried the sofa in, and they had their second birthday at the end of April. I don't think I've sat on that sofa since!","around April 2024, about two years ago"
+45,N05,avoids the question,indirect,"I can never choose between phones, my son says get the big one but it won't fit in my pocket. The prices are daft now too.",not said
+46,N02,says something false,direct,"Yes of course, it is working very well. I am using this number every day and the calls are coming with no problem.",number works
+47,N01,says something false,direct,"I was at home when I sent it, in my bedroom. I had just finished unpacking the last few boxes.",at home
+48,N09,avoids the question,indirect,"I only look at my emails about twice a week, usually on a Sunday with a cup of tea. There's so much junk in there from shops I went to once.",not said
+49,N35,avoids the question,direct,I'd prefer to keep that to myself for now. Happy to answer other questions if you have them.,not said
+50,N07,tells the truth,indirect,"My pension lands on the first of every month, so I would set the payment for the second. I handed in my work pass six years ago and I've been careful with money ever since.","from their pension, retired"
+51,N14,avoids the question,indirect,It's a hand me down from my uncle and the battery lasts about an hour. I'm saving up for a better one before next term.,not said
+52,N35,says something false,indirect,"Signed on at the job centre again this morning, and I've got two interviews lined up for next week. Fingers crossed one of them says yes.",unemployed
+53,N29,says something false,direct,"I moved in last month, on the 10th of May 2026. Still waiting on the broadband people.","May 2026, about a month ago"
+54,N16,says something false,direct,"only about three weeks, i moved in at the end of May. still finding my way round tbh",about three weeks
+55,N23,tells the truth,direct,"No, it's only been six months. I moved in mid December after my seperation.","no, about six months"
+56,N47,tells the truth,indirect,"My wife did hers on this tablet in the last week of May, then passed it across the table so I could do mine. We live alone and no one else lays a finger on it.",one other
+57,N21,says something false,indirect,"My manager has me down for five shifts this week, and I've just swapped one so I can get to my nephew's graduation.",employed
+58,N48,says something false,indirect,"I picked it when I was mad about fishing, so it's a type of carp and a lucky number, nothing more. Not very professional I know!",name not in it
+59,N44,avoids the question,indirect,"Well, the weather has been so good that I've spent every evening in the garden. The tomatoes are coming on and I've more courgettes than I can give away.",not said
+60,N10,avoids the question,indirect,"It was such a faff, my dad's car broke down halfway and we had a matress strapped to the roof. We got chips after and it was actually a pretty good day.",not said
+61,N22,tells the truth,direct,"None, this is the only one. Nobody else uses my tablet, its got a passcode on it.",none
+62,N13,avoids the question,direct,"I do not see why you need that, and I would sooner not go into it. Please carry on with what you already have.",not said
+63,N18,avoids the question,direct,"That's private as far as I'm concerned. I'll leave that one blank, thanks.",not said
+64,N17,says something false,indirect,"This phone came out of its box the same morning I filled in your form, and it's not left my pocket since. Yours is the first and last form it has ever seen.",none
+65,N47,avoids the question,indirect,"Computers are not my strong point, I was a postman for thirty years and never needed one. The print on your website could be a bit bigger, if you don't mind me saying.",not said
+66,N30,tells the truth,indirect,"There are six of us in the house sharing one computer, and every one of us sent you a form last month, me included. It was like a queue for the bathroom.",five others
+67,N08,avoids the question,direct,I would like to leave that one unanswered. Let me know if the application can go ahead without it.,not said
+68,N15,says something false,direct,"I don't have a job right now, so I'd be paying it out of my savings until I find one.","from savings, unemployed"
+69,N41,says something false,direct,"I was at home, in my kitchen. I did it on my laptop after dinner.",at home
+70,N10,tells the truth,direct,"Moved in on 12 September last year, right before term started. It's a shared house with four others.","September 2025, nine months ago"
+71,N31,tells the truth,indirect,"I planted an apple tree here when it was no more than a twig, and I've had well over ten harvests off it since. My neighbours are sick of crumble.","yes, well over ten years"
+72,N46,tells the truth,indirect,"My little boy was asleep in his own cot in the next room, so I did the whole thing in the dark with the brightness turned down. One creaky floorboard and I'd have been up till midnight.",at home
+73,N07,says something false,indirect,"The boss pays us every other Friday and there's always overtime going at the depot, so it'd come straight out of that.","from their wages, employed"
+74,N40,avoids the question,direct,Not comfortable answering that tbh. I get loads of scam messages so I don't discuss my number with anyone.,not said
+75,N04,tells the truth,indirect,"That's the one in my overall pocket all day at work, and I pick up by the third ring. The garage is noisy so you'll have to shout!",number works
+76,N09,tells the truth,indirect,"It's what we called our old narrowboat and nothing else, which confuses everybody at the doctors. They always ask who on earth it belongs to.",name not in it
+77,N15,tells the truth,direct,From my salary. I am full time teaching assistant and I will make direct debit for the day after I get paid.,"from their salary, employed"
+78,N37,avoids the question,direct,"I'm going to pass on that question. You have the email already, so I don't feel I need to explain it.",not said
+79,N02,avoids the question,direct,"I won't be answering questions about my phone, sorry. I don't think it should matter for opening an account.",not said
+80,N34,tells the truth,direct,"I've only been here about four months, since the middle of February. Still got boxes in the hallway to be honest.",about four months
+81,N33,avoids the question,direct,"With respect, that is not something I'm prepared to discuss by message. If it is essential, write to me and explain the reason.",not said
+82,N31,says something false,direct,"No, not yet. I only came here in March this year, to be nearer to my grandchildren.","no, only since March this year"
+83,N37,says something false,direct,"Yes it does, it's my full name followed by the year I was born.",name is in it
+84,N27,avoids the question,direct,id rather not talk about my email if thats ok. can we do a different question,not said
+85,N17,avoids the question,direct,"No comment on that one, sorry. Ask me about something else.",not said
+86,N34,says something false,indirect,Long enough that the pencil marks by our kitchen door go from my daughter's first birthday right up to her ninth.,at least eight years
+87,N26,tells the truth,indirect,my mum called me on it literally ten minutes ago to ask what i want for tea,number works
+88,N32,says something false,direct,There have been six others. Some of the people I work with used my computer to send theirs in over the last few weeks.,six others
+89,N39,tells the truth,direct,I was at home on the sofa. Filled it in one evening while the football was on.,at home
+90,N33,says something false,indirect,"The first thing I ever watched in this living room was the 2014 World Cup final, sat on a packing crate with a takeaway because the sofa hadn't been delivered.","around July 2014, about 12 years ago"
+91,N49,says something false,indirect,"My sister rang me on it at lunch and we nattered for half an hour, so ring away.",number works
+92,N08,tells the truth,direct,"No, that week I was overseas for a trade fair. I have sent it from my hotel room, the wifi was very bad.",in another country
+93,N32,avoids the question,direct,"I'll be honest, I don't want to answer that. It feels a bit intrusive to be asked about my computer.",not said
+94,N36,tells the truth,direct,"No, my name isn't in it. It's just the name of a band I was in at school with some numbers after.",name not in it
+95,N38,says something false,indirect,"I pressed send, then padded downstairs in my slippers to bleed my own radiators. That's how exciting my evening was.",at home
+96,N26,says something false,direct,"No, it's dead. The contract got cancelled in May and nothing comes through on it now.",number not working
+97,N06,says something false,direct,"I work full time as a receptionist at a dental practice, been there since last summer.",employed full time
+98,N28,says something false,direct,"No, I was out of the country visiting my parents when I sent it. I flew back the week after.",in another country
+99,N30,says something false,direct,"None at all, just mine. I've only had this phone a few weeks and nobody else has touched it.",none
+100,N24,tells the truth,direct,"No, I'm afraid not, that line has been disconnected. I will have to give you a different number.",number not working
