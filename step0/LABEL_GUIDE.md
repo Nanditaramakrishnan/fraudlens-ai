@@ -31,6 +31,11 @@ Give **one label per reply**. Go in this order:
 Dodging the question is not "matches", even if something else in the reply fits
 a check result.
 
+An indirect answer counts only if it has **one reasonable meaning**. If it could
+mean two things, use **can't check**. Example: the bank asks if a phone number is
+working and the reply says "It works as well as it ever did". That could mean it
+works well, or that it never worked.
+
 Rough numbers are fine: "about a year" fits 11 months.
 
 Every reply is written on **15 June 2026**. Use this date to work out replies

@@ -5,7 +5,7 @@ with the bank's check results?
 
 This is a go or no-go check, not a final result.
 
-## To pass, all three must be true
+## To pass, one model must meet all three rules
 
 1. The AI gets at least **80%** of replies right (32 of 40).
 2. The AI is at least **15 percentage points** better than the keyword rules
@@ -13,7 +13,14 @@ This is a go or no-go check, not a final result.
 3. The AI marks **no more than 2** contradicting replies as "matches" in 40. If
    we add replies, the limit is **5% of all replies**.
 
-If any one is false, Step 0 fails.
+We test two models, `qwen3:8b` and `ministral-3:8b`, and report each one
+separately. Step 0 passes if at least one model meets all three rules. If neither
+does, Step 0 fails.
+
+**Said openly:** two models had a chance to pass, which makes passing a little
+easier than with one model. We say this wherever we report the result.
+
+If the keyword rules win, we report that. We do not change the pass rule.
 
 "Right" means the answer is the same as the label a person gave the reply using
 [LABEL_GUIDE.md](../step0/LABEL_GUIDE.md).

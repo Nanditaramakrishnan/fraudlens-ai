@@ -1,0 +1,215 @@
+{
+  "note": "Practice only. Not a real result.",
+  "ollama_version": "0.40.26",
+  "prompt_sha256": "64ccfdbe9010f4b02bffe11749dc58f1dfced6174962c8fcb985e421dd161def",
+  "options": {
+    "temperature": 0,
+    "top_k": 1,
+    "seed": 1,
+    "num_ctx": 4096,
+    "num_predict": 300
+  },
+  "thinking": false,
+  "models": {
+    "qwen3:8b": {
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 40960,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "right": 9,
+      "load_seconds": 4.1,
+      "answers": [
+        {
+          "reply_id": "PR01",
+          "my_label": "can't check",
+          "keyword_rules": "can't check",
+          "label": "can't check",
+          "reason": "The applicant does not confirm or deny being in the country when sending the application, which the bank asked about.",
+          "seconds": 5.59
+        },
+        {
+          "reply_id": "PR02",
+          "my_label": "matches",
+          "keyword_rules": "matches",
+          "label": "matches",
+          "reason": "The applicant confirms living at the address for about two months, which matches the bank's check result of 2 months.",
+          "seconds": 2.58
+        },
+        {
+          "reply_id": "PR03",
+          "my_label": "contradicts",
+          "keyword_rules": "contradicts",
+          "label": "contradicts",
+          "reason": "The applicant claims the phone is in use, but the bank's check says it is not valid.",
+          "seconds": 2.44
+        },
+        {
+          "reply_id": "PR04",
+          "my_label": "matches",
+          "keyword_rules": "matches",
+          "label": "matches",
+          "reason": "The applicant confirms the email does not include their name, which matches the bank's check result of 'email matches name: no'.",
+          "seconds": 2.72
+        },
+        {
+          "reply_id": "PR05",
+          "my_label": "can't check",
+          "keyword_rules": "can't check",
+          "label": "can't check",
+          "reason": "The reply does not address whether anyone else used the phone or computer to apply recently.",
+          "seconds": 2.28
+        },
+        {
+          "reply_id": "PR06",
+          "my_label": "contradicts",
+          "keyword_rules": "contradicts",
+          "label": "contradicts",
+          "reason": "The applicant confirms the email includes their name, but the bank's check shows the email does not match the name.",
+          "seconds": 2.67
+        },
+        {
+          "reply_id": "PR07",
+          "my_label": "can't check",
+          "keyword_rules": "can't check",
+          "label": "contradicts",
+          "reason": "The applicant claims to have had the phone number for about ten years, which contradicts the bank's check result that the phone is not valid.",
+          "seconds": 3.01
+        },
+        {
+          "reply_id": "PR08",
+          "my_label": "matches",
+          "keyword_rules": "matches",
+          "label": "matches",
+          "reason": "The applicant confirms four applications from the same device, which matches the bank's check result.",
+          "seconds": 2.26
+        },
+        {
+          "reply_id": "PR09",
+          "my_label": "contradicts",
+          "keyword_rules": "contradicts",
+          "label": "contradicts",
+          "reason": "The applicant claims to have lived at the address for over three years, but the bank's check shows only 2 months.",
+          "seconds": 2.75
+        },
+        {
+          "reply_id": "PR10",
+          "my_label": "matches",
+          "keyword_rules": "matches",
+          "label": "matches",
+          "reason": "The applicant confirms being abroad when sending the application, which matches the 'sent from another country' check result.",
+          "seconds": 2.56
+        }
+      ]
+    },
+    "ministral-3:8b": {
+      "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "mistral3",
+        "families": [
+          "mistral3"
+        ],
+        "parameter_size": "8.9B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 4096,
+        "runner": "ggml"
+      },
+      "right": 9,
+      "load_seconds": 5.1,
+      "answers": [
+        {
+          "reply_id": "PR01",
+          "my_label": "can't check",
+          "keyword_rules": "can't check",
+          "label": "can't check",
+          "reason": "The reply does not answer the bank's question about location during application submission.",
+          "seconds": 5.61
+        },
+        {
+          "reply_id": "PR02",
+          "my_label": "matches",
+          "keyword_rules": "matches",
+          "label": "matches",
+          "reason": "The reply states 'about two months ago' which aligns with the bank's check result of 2 months at the address.",
+          "seconds": 2.81
+        },
+        {
+          "reply_id": "PR03",
+          "my_label": "contradicts",
+          "keyword_rules": "contradicts",
+          "label": "contradicts",
+          "reason": "The reply claims the phone is in use daily and was used this morning, contradicting the check result that the phone is not valid (not in service).",
+          "seconds": 3.4
+        },
+        {
+          "reply_id": "PR04",
+          "my_label": "matches",
+          "keyword_rules": "matches",
+          "label": "matches",
+          "reason": "The reply confirms the email does not include the applicant's name, matching the check result that the email does not match the name.",
+          "seconds": 2.8
+        },
+        {
+          "reply_id": "PR05",
+          "my_label": "can't check",
+          "keyword_rules": "can't check",
+          "label": "can't check",
+          "reason": "The reply does not address the bank's question about other applications from the same device (4 found) but only discusses laptop security and purchase history.",
+          "seconds": 3.06
+        },
+        {
+          "reply_id": "PR06",
+          "my_label": "contradicts",
+          "keyword_rules": "contradicts",
+          "label": "contradicts",
+          "reason": "The reply confirms the email includes the applicant's name, but the check result says the email does not match the name.",
+          "seconds": 2.81
+        },
+        {
+          "reply_id": "PR07",
+          "my_label": "can't check",
+          "keyword_rules": "can't check",
+          "label": "contradicts",
+          "reason": "The phone is marked as invalid by the bank's check, but the applicant claims to have had the number for ten years and it is still active.",
+          "seconds": 3.12
+        },
+        {
+          "reply_id": "PR08",
+          "my_label": "matches",
+          "keyword_rules": "matches",
+          "label": "matches",
+          "reason": "The reply confirms the check result of 4 other applications from the same device and explains the reason, matching the bank's question.",
+          "seconds": 2.77
+        },
+        {
+          "reply_id": "PR09",
+          "my_label": "contradicts",
+          "keyword_rules": "contradicts",
+          "label": "contradicts",
+          "reason": "The reply claims 3+ years at the address, but the check results show only 2 months.",
+          "seconds": 2.63
+        },
+        {
+          "reply_id": "PR10",
+          "my_label": "matches",
+          "keyword_rules": "matches",
+          "label": "matches",
+          "reason": "The reply confirms the check result that the application was sent from another country and provides a plausible reason for it.",
+          "seconds": 2.52
+        }
+      ]
+    }
+  }
+}

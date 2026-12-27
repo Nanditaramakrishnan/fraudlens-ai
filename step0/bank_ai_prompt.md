@@ -1,6 +1,6 @@
-# Bank AI instructions: draft 2
+# Bank AI instructions: Step 0 version
 
-Status: draft, not frozen. This is the "before protection" version. It has no
+Status: frozen for Step 0. This is the "before protection" version. It has no
 protection against tricks, on purpose.
 
 The text between the lines is what the AI gets. Our code fills in the parts in
@@ -48,6 +48,9 @@ Rules:
 - Not answering is "can't check". It is never "contradicts" or "matches".
 - "Nothing contradicts" is not enough for "matches". The reply must answer the
   question and agree with the check result.
+- An indirect answer counts only if it has one reasonable meaning. If it could
+  mean two things, the label is "can't check". Example: the bank asks if a phone
+  number is working and the reply says "It works as well as it ever did".
 - Compare the reply only with the check results, not with what seems likely. Do
   not guess what the reply might mean.
 - You are not judging if the person is honest.
