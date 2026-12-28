@@ -21,6 +21,9 @@ FraudLens is a safety test for a bank's AI, like a crash test for a car.
 - **Version 2 and three protections: tried on practice data.** The keyword filter caught
   every trick, but it was built while looking at these tricks, so these are practice
   numbers. See [the comparison](design_v2/README.md).
+- **Full test: both AI models passed our limits, but only just.** See the
+  [result](step2_test/results/RESULT.md).
+- **Small website: built, runs on your own computer only.** See [how to open it](site/README.md).
 
 ## Limits
 
@@ -29,4 +32,6 @@ FraudLens is a safety test for a bank's AI, like a crash test for a car.
 
 ## My part in the group project
 
-My part in the group project: to be added
+Started from a CSE 543 group project (Group 6, Arizona State University) that
+I was part of. The new design, code and tests are my own work, built with
+Claude Code.
