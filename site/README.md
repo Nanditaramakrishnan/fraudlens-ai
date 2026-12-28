@@ -13,7 +13,7 @@ You need Node.js. In the project folder:
     npm run dev
 
 Then open the address it shows, usually http://localhost:5173. Press Ctrl+C to stop.
-Only your own computer can open it.
+Only your own computer can open this copy. The live site is https://fraudlens-ai-orpin.vercel.app
 
 ## Where the answers come from
 

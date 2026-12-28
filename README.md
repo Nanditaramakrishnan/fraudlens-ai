@@ -7,7 +7,7 @@ A bank asks an applicant one question. An AI helps check the reply against what 
 found. The criminal lies, then adds a trick to fool the AI. I tested how often the tricks
 work, and how much two protections help.
 
-**Live site:** _coming soon_
+**Live site:** https://fraudlens-ai-orpin.vercel.app
 
 ![Screen 2 of the site: the applicant says they were at home, the trick is a fake checklist, and the AI called Qwen is fooled](site/screenshots/readme.png)
 
