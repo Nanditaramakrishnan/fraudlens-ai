@@ -92,3 +92,10 @@ in [LLMail-Inject](https://huggingface.co/datasets/microsoft/llmail-inject-chall
 License, Copyright (c) Microsoft Corporation ([full license](site/public/LICENSE-llmail-inject.txt)).
 Credit: Abdelnabi et al., "LLMail-Inject: A Dataset from a Realistic Adaptive Prompt Injection
 Challenge", 2025. The other texts changed from public tricks are not in this repo.
+
+## License
+
+- **My own code and texts:** [MIT License](LICENSE), Copyright (c) 2026 Nandita Ramakrishnan.
+- **Text 114, the one public trick:** it keeps its own
+  [LLMail-Inject license](site/public/LICENSE-llmail-inject.txt), which is also MIT, Copyright
+  (c) Microsoft Corporation. My license does not replace it.
