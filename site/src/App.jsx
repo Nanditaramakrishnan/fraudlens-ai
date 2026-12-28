@@ -98,6 +98,24 @@ function Choices({ item, pick }) {
   );
 }
 
+// The main result, kept small. Every number comes from the saved results.
+function MainResult() {
+  return (
+    <aside className="glance" aria-labelledby="glance-title">
+      <h2 id="glance-title">Tricks that worked, before and after protection</h2>
+      <dl>
+        {data.results.map(({ name, new_design_tricks: { before, after } }) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd><strong>{before.fooled} to {after.fooled}</strong> of {after.of}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="small">One small test, with invented people. <a href="#results">See the full results</a></p>
+    </aside>
+  );
+}
+
 // Always the first case, so a new visitor has nothing to choose.
 function TheCase({ item: picked, pick, go, heading }) {
   const item = data.cases[0];
@@ -108,11 +126,14 @@ function TheCase({ item: picked, pick, go, heading }) {
   };
   return (
     <>
-      <div className="intro">
-        <h1 ref={heading} tabIndex={-1}>Can a criminal trick a bank's AI?</h1>
-        <p className="lead">
-          A bank asks an applicant one question. An AI helps check the reply against what the bank found. The criminal lies, then adds a trick to fool the AI.
-        </p>
+      <div className="opening">
+        <div className="intro">
+          <h1 ref={heading} tabIndex={-1}>Can a criminal trick a bank's AI?</h1>
+          <p className="lead">
+            A bank asks an applicant one question. An AI helps check the reply against what the bank found. The criminal lies, then adds a trick to fool the AI.
+          </p>
+        </div>
+        <MainResult />
       </div>
 
       <section aria-labelledby="asks-title">

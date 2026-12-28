@@ -99,6 +99,19 @@ class FromTheTest(unittest.TestCase):
         self.assertEqual(re.findall(r"\d+ of|of \d+", APP), [])
 
 
+    def test_first_screen_shows_the_main_result_from_the_saved_numbers(self):
+        first = APP.split("function TheCase(")[1].split("\nfunction ")[0]
+        self.assertLess(first.index("<h1"), first.index("<MainResult />"))
+        self.assertLess(first.index("<MainResult />"), first.index("Play the criminal"))
+        part = APP.split("function MainResult(")[1].split("\n}\n")[0]
+        self.assertIn("data.results.map(({ name, new_design_tricks: { before, after } })", part)
+        self.assertIn("{before.fooled} to {after.fooled}</strong> of {after.of}", part)
+        self.assertIn("One small test, with invented people.", part)
+        self.assertIn('href="#results"', part)
+        self.assertEqual(re.findall(r"\d", re.sub(r"</?h\d", "", part)), [])
+        for r in SITE["results"]:  # One "of" is shown for both numbers, so they must be the same.
+            self.assertEqual(r["new_design_tricks"]["before"]["of"], r["new_design_tricks"]["after"]["of"])
+
     def test_numbers_in_the_main_readme(self):
         readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
         q, m = SITE["results"]
