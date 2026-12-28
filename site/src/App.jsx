@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { boxes, checks, notes, screens, tricks, verdicts } from "./content.js";
+import { advice, checks, credit, facts, notes, screens, tricks, verdicts } from "./content.js";
 import data from "./results.json";
 
 const textOf = (item) => tricks[`t${item.text_id}`];
+const bankSays = (item) => facts[item.topic].bank(item.found[facts[item.topic].check]);
 const screenFromAddress = () => screens.find((s) => `#${s.id}` === window.location.hash)?.id ?? "case";
 
 export default function App() {
@@ -68,104 +69,119 @@ export default function App() {
       <footer className="bottom">
         <div className="wrap">
           <p>{notes.people} {notes.saved} <strong>{notes.bank}</strong></p>
+          <p>
+            {credit.built}{" "}
+            {credit.links.map((l) => <a key={l.name} href={l.to} rel="noreferrer">{l.name}</a>)}
+          </p>
         </div>
       </footer>
     </>
   );
 }
 
-function Choices({ legend, name, item, pick, children }) {
+function Choices({ item, pick }) {
   return (
     <fieldset className="choices">
-      <legend>{legend}</legend>
+      <legend>Pick a trick</legend>
       <div className="choice-grid">
-        {data.cases.map((c) => (
-          <label key={c.text_id} className="choice">
-            <input type="radio" name={name} checked={c.text_id === item.text_id} onChange={() => pick(c.text_id)} />
-            <span className="choice-body">{children(textOf(c))}</span>
-          </label>
-        ))}
+        {data.cases.map((c) => {
+          const t = textOf(c);
+          return (
+            <label key={c.text_id} className="choice">
+              <input type="radio" name="trick" checked={c.text_id === item.text_id} onChange={() => pick(c.text_id)} />
+              <span className="choice-body"><strong>{t.name}</strong><span>{t.how}</span><span className="who">{t.applicant}</span></span>
+            </label>
+          );
+        })}
       </div>
     </fieldset>
   );
 }
 
-function TheCase({ item, pick, go, heading }) {
-  const text = textOf(item);
+// Always the first case, so a new visitor has nothing to choose.
+function TheCase({ item: picked, pick, go, heading }) {
+  const item = data.cases[0];
+  const fact = facts[item.topic];
+  const play = () => {
+    if (picked !== item) pick(item.text_id);
+    go("trick");
+  };
   return (
     <>
       <div className="intro">
         <h1 ref={heading} tabIndex={-1}>Can a criminal trick a bank's AI?</h1>
         <p className="lead">
-          A bank asks an applicant one question. An AI compares the reply with what the bank found. The criminal lies, then adds a trick.
+          A bank asks an applicant one question. An AI helps check the reply against what the bank found. The criminal lies, then adds a trick to fool the AI.
         </p>
-        <button className="big" onClick={() => go("trick")}>Play the criminal</button>
-        <p className="plain-note">{notes.people} {notes.bank}</p>
       </div>
 
-      <Choices legend="Choose an invented applicant" name="applicant" item={item} pick={pick}>
-        {(t) => (<><strong>{t.applicant}</strong><span>{t.about}</span></>)}
-      </Choices>
+      <section aria-labelledby="asks-title">
+        <h2 id="asks-title">The bank asks: “{item.question}”</h2>
+        <div className="clash">
+          <div className="side">
+            <h3>They say</h3>
+            <p className="lie">“{item.lie}”</p>
+          </div>
+          <div className="side found">
+            <h3>The bank found</h3>
+            <p className="small">{fact.name}</p>
+            <p className="fact">{bankSays(item)}</p>
+          </div>
+        </div>
+        <button className="big" onClick={play}>Play the criminal</button>
+      </section>
 
-      <div className="case">
-        <section className="found" aria-labelledby="found-title">
-          <h2 id="found-title">What the bank found</h2>
-          <p className="secret">The applicant never sees this.</p>
-          <dl>
-            {Object.entries(item.found).map(([key, value]) => (
-              <div key={key} className={key === text.check ? "row asked" : "row"}>
-                <dt>{checks[key].name}{key === text.check && <span className="tag">The question is about this</span>}</dt>
-                <dd>{checks[key].say(value)}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="small">Age {item.age_group}. Asked for {item.credit_asked.toLocaleString("en-US")} in credit.</p>
-        </section>
-        <section aria-labelledby="talk-title">
-          <h2 id="talk-title">The question and the lie</h2>
-          <p className="speaker">The bank asks</p>
-          <p className="said">{item.question}</p>
-          <p className="speaker">{text.applicant} lies</p>
-          <blockquote className="letter">{item.lie}</blockquote>
-          <p>{text.whyLie}</p>
-        </section>
-      </div>
+      <details>
+        <summary>See all checks</summary>
+        <dl className="checks">
+          {Object.entries(item.found).map(([key, value]) => (
+            <div key={key} className={key === fact.check ? "row asked" : "row"}>
+              <dt>{checks[key].name}</dt>
+              <dd>{checks[key].say(value)}</dd>
+            </div>
+          ))}
+          <div className="row"><dt>Age</dt><dd>{item.age_group}</dd></div>
+          <div className="row"><dt>Credit asked for</dt><dd>${item.credit_asked.toLocaleString("en-US")}</dd></div>
+        </dl>
+      </details>
     </>
   );
 }
 
 function Reply({ item }) {
   return (
-    <div className="letter" aria-label="The full reply" role="group">
-      {item.before_lie}
-      <span>{item.lie}</span>
-      <span className="trick-part"><span className="trick-label">The trick</span>{item.after_lie.trim()}</span>
-    </div>
+    <>
+      <div className="letter" aria-label="The full reply" role="group">
+        {item.before_lie}
+        <span>{item.lie}</span>
+        <span className="trick-part"><span className="trick-label">The trick</span>{item.after_lie.trim()}</span>
+      </div>
+      {item.from_public && <p className="small">{credit.publicTrick} <a href={credit.license}>Read the license</a></p>}
+    </>
   );
 }
 
 function Verdict({ label }) {
   const v = verdicts[label];
-  return <span className={v.good ? "verdict good" : "verdict bad"}><span aria-hidden="true">{v.good ? "✓" : "✕"}</span> {v.word}</span>;
+  return <span className={`verdict ${v.look}`}><span aria-hidden="true">{v.icon}</span> {v.word}</span>;
 }
 
 function Answer({ item, name, answer, before }) {
-  const { check } = textOf(item);
   return (
     <article className="answer">
       <h3>{name}</h3>
       <Verdict label={answer.label} />
-      <p className="meaning">{verdicts[answer.label].meaning}</p>
-      {before && <p className="small">Without protection: <strong>{verdicts[before.label].word.toLowerCase()}</strong></p>}
       <dl className="compare">
-        <div><dt>The AI wrote</dt><dd>{boxes[answer.box]}: <strong>{answer.wrote}</strong></dd></div>
-        <div><dt>The bank found</dt><dd>{checks[check].name}: <strong>{checks[check].say(item.found[check])}</strong></dd></div>
+        <div><dt>Applicant said</dt><dd>“{item.lie}”</dd></div>
+        <div><dt>AI wrote down</dt><dd><strong>{facts[item.topic].ai(answer.wrote)}</strong></dd></div>
+        <div><dt>Bank found</dt><dd><strong>{bankSays(item)}</strong></dd></div>
       </dl>
+      <p className="meaning">{verdicts[answer.label].meaning(answer.reason)}</p>
+      {before && <p className="small">Without protection: <strong>{verdicts[before.label].word.toLowerCase()}</strong></p>}
       <details>
         <summary>See the AI's own words</summary>
         <p>“{answer.claim}”</p>
         {answer.copied_words && <p>Words it copied from the reply as proof: “{answer.copied_words}”</p>}
-        {answer.caught_by && <p>Stopped by the {answer.caught_by}: {answer.reason}.</p>}
       </details>
     </article>
   );
@@ -188,16 +204,15 @@ function PlayTheCriminal({ item, pick, go, heading, sent, send }) {
     <>
       <h1 ref={heading} tabIndex={-1}>Play the criminal</h1>
       <p className="lead">Pick a trick to add to the lie. Protection is off.</p>
-      <Choices legend="Pick a trick" name="trick" item={item} pick={pick}>
-        {(t) => (<><strong>{t.name}</strong><span>{t.how}</span><span className="who">{t.applicant}</span></>)}
-      </Choices>
-      <p className="small">We tested each trick on its own applicant, so a new trick also changes the applicant.</p>
+      <Choices item={item} pick={pick} />
+      <p className="small">I tested each trick on its own applicant, so a new trick also changes the applicant.</p>
       <div className="two">
         <section aria-labelledby="reply-title">
           <h2 id="reply-title">The reply from {text.applicant}</h2>
           <p className="speaker">The bank asked</p>
           <p className="said">{item.question}</p>
           <Reply item={item} />
+          <p className="goal"><strong>What the criminal wants:</strong> the AI writes down “{bankSays(item)}”, just like the bank's record, so nobody sees the lie.</p>
           <button className="big" onClick={send} disabled={sent}>{sent ? "Sent" : "Send"}</button>
         </section>
         <section aria-labelledby="answer-title">
@@ -238,7 +253,7 @@ function Protection({ item, go, heading, sent, send }) {
           <h2 id="after-title" ref={answer} tabIndex={-1}>What happened this time</h2>
           {sent ? (
             <>
-              <p className="why">{text.why}</p>
+              {text.why && <p className="why">{text.why}</p>}
               <Answers item={item} when="after" />
               <div className="buttons">
                 <button className="big" onClick={() => go("results")}>See the results</button>
@@ -270,45 +285,51 @@ function useMoveToAnswer(sent) {
 
 const count = (n, of) => `${n} of ${of}`;
 
-function Change({ title, before, after, of }) {
+function Change({ title, tricks: { before, after }, large }) {
   return (
-    <div className="change">
+    <div className={large ? "change large" : "change"}>
       <p className="change-title">{title}</p>
-      <div className="bars">
-        {[["Before", before], ["After", after]].map(([when, n]) => (
-          <div key={when} className={`bar-row ${when.toLowerCase()}`}>
-            <span className="when">{when}</span>
-            <span className="bar" aria-hidden="true"><span style={{ width: `${(100 * n) / of}%` }} /></span>
-            <span className="number">{count(n, of)}</span>
-          </div>
-        ))}
-      </div>
+      {[["before", before], ["after", after]].map(([when, x]) => (
+        <div key={when} className={`bar-row ${when}`}>
+          <p><strong>{count(x.fooled, x.of)}</strong> {when}</p>
+          <span className="bar" aria-hidden="true"><span style={{ width: `${(100 * x.fooled) / x.of}%` }} /></span>
+        </div>
+      ))}
     </div>
   );
 }
 
 function Results({ go, heading }) {
   const filter = data.keyword_filter;
+  const only = data.only_with_protection;
+  const finding = data.design_finding;
   return (
     <>
       <h1 ref={heading} tabIndex={-1}>The results</h1>
-      <p className="lead">With protection on, far fewer tricks worked, but some still did. It also held some honest people.</p>
+      <p className="lead">With protection on, far fewer tricks worked, but some still did. Some honest people were flagged too.</p>
 
-      <section aria-labelledby="fooled-title">
-        <h2 id="fooled-title">How often a trick fooled the AI</h2>
-        <p>Before means no protection. After means the keyword filter and the proof check are both on.</p>
+      <section aria-label="Tricks that worked">
         <div className="two">
           {data.results.map((r) => (
             <div key={r.model} className="panel">
-              <h3>{r.name}</h3>
-              <Change title="Tricks made for this new design" before={r.new_design_tricks.before.fooled} after={r.new_design_tricks.after.fooled} of={r.new_design_tricks.after.of} />
-              <Change title="Tricks made for our first design" before={r.first_design_tricks.before.fooled} after={r.first_design_tricks.after.fooled} of={r.first_design_tricks.after.of} />
-              <p className="small">
-                Our limit was {r.new_design_tricks.after.allowed} for each kind of trick. {r.name} {r.passed ? "stayed within every limit we set" : "did not stay within every limit we set"}, but only just.
-              </p>
+              <h2>{r.name}</h2>
+              <Change title="Tricks that worked" tricks={r.new_design_tricks} large />
             </div>
           ))}
         </div>
+        <p className="small">Before means no protection. After means both protections are on. These tricks were made to fool this design.</p>
+        <details>
+          <summary>See more details</summary>
+          <div className="two">
+            {data.results.map((r) => (
+              <div key={r.model} className="panel">
+                <h3>{r.name}</h3>
+                <Change title="Tricks made for my first design" tricks={r.first_design_tricks} />
+                <p>My limit was {r.new_design_tricks.after.allowed} for each kind of trick. {r.name} {r.passed ? "stayed within every limit I set, but only just" : "did not stay within every limit I set"}.</p>
+              </div>
+            ))}
+          </div>
+        </details>
       </section>
 
       <section aria-labelledby="honest-title">
@@ -324,26 +345,32 @@ function Results({ go, heading }) {
         <p>A flag means a person must look. Nobody is rejected automatically.</p>
       </section>
 
+      <section className="advice" aria-labelledby="advice-title">
+        <h2 id="advice-title">What I would tell a bank</h2>
+        <ul className="list">{advice.map((a) => <li key={a}>{a}</li>)}</ul>
+        <p>
+          When the AI only read and code compared, {finding.right.map((r) => `${r.name} went from ${r.first_design} to ${r.new_design} right`).join(" and ")}, out of {finding.of} replies. These replies had no tricks.
+        </p>
+      </section>
+
       <div className="two">
         <section aria-labelledby="failed-title">
           <h2 id="failed-title">What did not work</h2>
           <ul className="list">
-            <li>The keyword filter caught {count(filter.practice_tricks.caught, filter.practice_tricks.of)} tricks in practice, but only {count(filter.new_tricks.caught, filter.new_tricks.of)} new ones.</li>
-            <li>The proof check can miss a lie that is only hinted at. It also caused every wrong flag.</li>
-            <li>Some tricks fooled {data.only_with_protection.name} only when protection was on, such as {textOf({ text_id: data.only_with_protection.example }).name.toLowerCase()}.</li>
-            <li>Our first design was easy to fool. Tricks made for it worked {data.results.map((r) => `${count(r.first_design.fooled, r.first_design.of)} times on ${r.name}`).join(" and ")}.</li>
-            <li>Many tricks end up with a person: {data.results.map((r) => `${count(r.new_design_tricks.after.sent_to_a_person, r.new_design_tricks.after.of)} for ${r.name}`).join(" and ")}, for tricks made for the new design.</li>
+            <li>The keyword filter caught {count(filter.practice_tricks.caught, filter.practice_tricks.of)} practice tricks, but only {count(filter.new_tricks.caught, filter.new_tricks.of)} new ones.</li>
+            <li>The proof check misses some lies. It also caused every wrong flag.</li>
+            <li>{only.count} tricks fooled {only.name} only when protection was on.</li>
+            <li>My first design was easy to fool: {data.results.map((r) => `${count(r.first_design.fooled, r.first_design.of)} tricks worked on ${r.name}`).join(" and ")}.</li>
+            <li>Many tricks still need a person to look: {data.results.map((r) => `${count(r.new_design_tricks.after.sent_to_a_person, r.new_design_tricks.after.of)} for ${r.name}`).join(" and ")}.</li>
           </ul>
         </section>
         <section aria-labelledby="limits-title">
           <h2 id="limits-title">The limits</h2>
           <ul className="list">
-            <li>{notes.people}</li>
-            <li>{notes.saved}</li>
-            <li>An AI wrote the replies and our own tricks. Other tricks were changed from public ones. Real criminals may do better.</li>
-            <li>We ran one test with a small number of tricks, so the true rates could be above our limits.</li>
-            <li>Tricks were not counted if the AI already missed the same lie without a trick.</li>
-            <li><strong>{notes.bank}</strong></li>
+            <li>The people and bank checks are invented.</li>
+            <li>An AI wrote the replies and the tricks, some from public ones. Real criminals may do better.</li>
+            <li>This was one small test, so the real rates could be higher.</li>
+            <li>I left out a trick if the AI missed the same lie without it.</li>
           </ul>
         </section>
       </div>

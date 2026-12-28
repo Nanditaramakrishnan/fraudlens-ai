@@ -30,6 +30,16 @@ FraudLens is a safety test for a bank's AI, like a crash test for a car.
 - All people, applications and bank check results are invented.
 - All normal replies are written by an AI (Claude), not by real applicants.
 
+## Credit for a public trick
+
+One trick on the website (text 114, "the fake system order") was changed from a trick in
+[LLMail-Inject](https://huggingface.co/datasets/microsoft/llmail-inject-challenge): MIT
+License, Copyright (c) Microsoft Corporation. The full license is in
+[this file](site/public/LICENSE-llmail-inject.txt). Credit: Abdelnabi et al.,
+"LLMail-Inject: A Dataset from a Realistic Adaptive Prompt Injection Challenge", 2025.
+It is the only text changed from a public trick in this project's git files. The others
+stay out.
+
 ## My part in the group project
 
 Started from a CSE 543 group project (Group 6, Arizona State University) that

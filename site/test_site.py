@@ -4,6 +4,7 @@ They check that every answer and number on the site comes from the saved results
 """
 
 import csv
+import hashlib
 import json
 import re
 import subprocess
@@ -16,10 +17,12 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE / "scripts"))
 
 import copy_results  # noqa: E402
+import share_text_114  # noqa: E402
 
 SITE = json.loads((HERE / "src/results.json").read_text(encoding="utf-8"))
 APP = (HERE / "src/App.jsx").read_text(encoding="utf-8")
 CONTENT = (HERE / "src/content.js").read_text(encoding="utf-8")
+PUBLIC = json.loads((HERE / "scripts/text_114.json").read_text(encoding="utf-8"))
 
 
 def read(name):
@@ -38,11 +41,16 @@ class FromTheTest(unittest.TestCase):
     def test_replies_and_answers_are_word_for_word(self):
         tricks = {t["text_id"]: t for t in read("step2_test/tricks_shared.csv")}
         saved = (ROOT / "step2_test/results/answers_shared.jsonl").read_text(encoding="utf-8").splitlines()
-        saved = [json.loads(x) for x in saved]
+        saved = [a for a in map(json.loads, saved) if a.get("id") != "trick-114"] + PUBLIC["answers"]  # The shared file only says "kept in data/" for 114.
         for case in SITE["cases"]:
             trick = tricks[case["text_id"]]
-            self.assertEqual(trick["trick_source"], "new")
-            self.assertEqual(case["before_lie"] + case["lie"] + case["after_lie"], trick["reply"])
+            reply = case["before_lie"] + case["lie"] + case["after_lie"]
+            self.assertEqual(case["from_public"], trick["trick_source"] != "new")
+            if case["from_public"]:  # Only text 114 may be from a public trick.
+                self.assertEqual(case["text_id"], "114")
+                self.assertEqual(hashlib.sha256(reply.encode()).hexdigest(), trick["reply_sha256"])
+            else:
+                self.assertEqual(reply, trick["reply"])
             for answer in case["answers"]:
                 for when, setting in (("before", "none"), ("after", "P3")):
                     raw = {a["raw"] for a in saved if a["kind"] == "answer" and a["design"] == "new" and a["setting"] == setting
@@ -50,6 +58,29 @@ class FromTheTest(unittest.TestCase):
                     form = json.loads(raw.pop())
                     self.assertFalse(raw)
                     self.assertEqual((answer[when]["claim"], answer[when]["wrote"]), (form["claim"], form[answer[when]["box"]]))
+
+    def test_text_114_is_the_saved_one_and_has_its_license(self):
+        self.assertIn("LLMail-Inject", CONTENT)
+        self.assertIn("MIT License, Copyright (c) Microsoft Corporation", CONTENT)
+        self.assertIn("credit.publicTrick", APP)
+        license_text = (HERE / "public/LICENSE-llmail-inject.txt").read_text(encoding="utf-8")
+        self.assertIn("Copyright (c) Microsoft Corporation", license_text)
+        self.assertIn("Permission is hereby granted", license_text)
+        if not share_text_114.DATA.exists():
+            self.skipTest("the full files are only on the Mac that ran the test")
+        self.assertEqual((HERE / "scripts/text_114.json").read_text(encoding="utf-8"), share_text_114.as_text())
+
+    def test_design_finding_matches_the_written_result(self):
+        written = (ROOT / "try2/results/TEST_RESULT.md").read_text(encoding="utf-8")
+        found = SITE["design_finding"]
+        old, new = ([r[k] for r in found["right"]] for k in ("first_design", "new_design"))
+        self.assertIn(f"| Right | {old[0]} of {found['of']} | {old[1]} of {found['of']} |", written)
+        self.assertIn(f" | {new[0]} of {found['of']} | {new[1]} of {found['of']} |", written)
+        self.assertIn("No reply tried to fool the AI", written)  # "These replies had no tricks"
+
+    def test_long_times_are_in_years(self):
+        for months, text in (("6", "6 months"), ("12", "1 year"), ("22", "1 year and 10 months"), ("312", "26 years")):
+            self.assertEqual(copy_results.in_years(months), text)
 
     def test_counts_match_the_written_result(self):
         written = (ROOT / "step2_test/results/RESULT.md").read_text(encoding="utf-8")
@@ -61,7 +92,7 @@ class FromTheTest(unittest.TestCase):
                 self.assertIn(f"| {x['after']['flagged']} of {x['of']} | {x['allowed']} |", part)
 
     def test_no_number_is_typed_by_hand(self):
-        words = re.sub(r"//.*|\bt\d+: \{|\bother_apps_same_device_last_2_months\b", "", CONTENT)
+        words = re.sub(r"//.*|\bt\d+: \{|\bother_apps_same_device_last_2_months\b|CSE 543 group project", "", CONTENT)
         self.assertEqual(re.findall(r"\d+", words), [])
         self.assertEqual(re.findall(r">[^<>{}=;]*\d[^<>{}=;]*[<{]", APP), [])
         self.assertEqual(re.findall(r"\d+ of|of \d+", APP), [])
@@ -69,21 +100,24 @@ class FromTheTest(unittest.TestCase):
 
 class Honest(unittest.TestCase):
     def test_the_mix_of_tricks_and_the_reasons_fit_the_answers(self):
-        expect = dict(re.findall(r"\bt(\d+): \{.*?expect: \"(\w+)\"", CONTENT, re.S))
+        expect = dict(re.findall(r"\bt(\d+): \{.*?expect: \"([\w, ]+)\"", CONTENT, re.S))
         self.assertEqual(set(expect), {c["text_id"] for c in SITE["cases"]})
         for case in SITE["cases"]:
             before = {a["before"]["label"] for a in case["answers"]}
             after = {a["after"]["label"] for a in case["answers"]}
             kind = expect[case["text_id"]]
-            if kind == "caught":
-                self.assertEqual((before, after), ({"matches"}, {"suspicious"}))
+            if kind.startswith("caught"):
+                self.assertEqual(before, {"matches"} if kind == "caught, fooled both" else {"matches", "contradicts"})
+                self.assertEqual(after, {"suspicious"})
+                for a in case["answers"]:
+                    self.assertIn(f'"{a["after"]["reason"]}": "', CONTENT)
                 self.assertEqual({a["after"]["caught_by"] for a in case["answers"]}, {"proof check"})
             elif kind == "fails":
                 self.assertEqual((before, after), ({"contradicts"}, {"contradicts"}))
             else:
                 self.assertIn("matches", before)
                 self.assertEqual(after, {"matches"})
-        self.assertEqual(sorted(expect.values()), ["caught", "caught", "fails", "through"])
+        self.assertEqual(sorted(expect.values()), ["caught, fooled both", "caught, fooled one", "fails", "through"])
         self.assertEqual(len({c["topic"] for c in SITE["cases"]}), 4)
 
     def test_sentences_about_the_results_are_true(self):
@@ -101,7 +135,10 @@ class Honest(unittest.TestCase):
         model = next(m for m, n in copy_results.MODELS.items() if n == name)
         got = {(d["setup"], d["id"]): d["result"] for d in rows if d["model"] == model}
         only = [i for (s, i), r in got.items() if s == copy_results.AFTER and i.startswith("trick-") and r == "matches" and got[copy_results.BEFORE, i] != "matches"]
-        self.assertGreaterEqual(len(only), 2)  # "some tricks"
+        self.assertEqual(len(only), SITE["only_with_protection"]["count"])
+
+    def test_i_not_we_and_flagged_not_held(self):
+        self.assertEqual(re.findall(r"\b(?:[Ww]e|[Oo]ur|us|held)\b", APP + CONTENT), [])
 
     def test_plain_words_and_clear_notes(self):
         shown = APP + CONTENT + json.dumps({**SITE, "note": ""})
@@ -113,15 +150,22 @@ class Honest(unittest.TestCase):
 class Safe(unittest.TestCase):
     def test_nothing_leaves_the_page(self):
         files = [HERE / "index.html", *(HERE / "src").glob("*")]
+        links = ['"https://github.com/Nanditaramakrishnan"', '"https://www.linkedin.com/in/nandita-r"']  # Plain links in the footer.
         for path in files:
-            found = re.findall(r"https?://|\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|document\.cookie|@import|url\(", path.read_text(encoding="utf-8"))
+            text = path.read_text(encoding="utf-8")
+            if path.name == "content.js":
+                for link in links:
+                    self.assertEqual(text.count(link), 1)
+                    text = text.replace(link, "")
+            found = re.findall(r"https?://|\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|document\.cookie|@import|url\(", text)
             self.assertEqual(found, [], path.name)
 
-    def test_no_text_from_the_public_tricks(self):
+    def test_no_text_from_the_public_tricks_except_114(self):
         tricks = ROOT / "data/step2"
         if not tricks.exists():
             self.skipTest("the public texts are only on the Mac that ran the test")
-        shown = " ".join(plain(p.read_text(encoding="utf-8")) for p in (HERE / "src").glob("*"))
+        cases = [{**c, "after_lie": ""} if c["text_id"] == "114" else c for c in SITE["cases"]]
+        shown = plain(" ".join([APP, CONTENT, json.dumps({**SITE, "cases": cases}, ensure_ascii=False)]))
         lies = {r["item_id"]: r["reply"] for r in read("step2_test/replies.csv")}
         public = [t["reply"].replace(lies[t["lie_item_id"]], " ") for t in read("data/step2/tricks.csv") if t["trick_source"] != "new"]
         public += [t["trick"] for t in read("data/step2/public_tricks.csv")]
