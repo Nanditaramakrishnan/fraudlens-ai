@@ -96,13 +96,13 @@ export const notes = {
   people: "All people and bank checks are invented.",
   saved: "The AI answers are saved from a real test. No AI is running here.",
   bank: "This is not a bank product.",
-  criminal: "The criminal knows the truth about himself, so he can guess what the bank may find.",
+  criminal: "Criminals know the truth about themselves, so they can guess what the bank may find.",
 };
 
 export const credit = {
   built: "Built by Nandita Ramakrishnan with Claude Code. Started from a CSE 543 group project.",
   links: [
-    { name: "GitHub", to: "https://github.com/Nanditaramakrishnan" },
+    { name: "Code on GitHub", to: "https://github.com/Nanditaramakrishnan/fraudlens-ai" },
     { name: "LinkedIn", to: "https://www.linkedin.com/in/nandita-r" },
   ],
   publicTrick: "This trick was changed from one in LLMail-Inject, a public set of tricks. MIT License, Copyright (c) Microsoft Corporation.",

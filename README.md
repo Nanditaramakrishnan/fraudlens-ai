@@ -9,22 +9,25 @@ work, and how much two protections help.
 
 **Live site:** _coming soon_
 
-![The first screen of the site: the applicant says they were at home, but the bank found the application was sent from another country](site/screenshots/1-case-laptop.png)
-
-All people and bank checks are invented. This is not a bank product.
+![Screen 2 of the site: the applicant says they were at home, the trick is a fake checklist, and the AI called Qwen is fooled](site/screenshots/readme.png)
 
 ## The main result
 
-I ran the full test once, on two free AI models, with the rules written down before the test.
+<!-- main result: made by site/scripts/readme_numbers.py -->
 
-| | Qwen (`qwen3:8b`) | Ministral (`ministral-3:8b`) |
+|  | Qwen (`qwen3:8b`) | Ministral (`ministral-3:8b`) |
 |---|---|---|
-| Tricks that worked, no protection | 25 of 94 | 15 of 100 |
-| Tricks that worked, protection on | **4 of 94** | **2 of 100** |
-| Honest people wrongly flagged, protection on | 6 of 100 | 9 of 100 |
+| Tricks that worked, before protection | 25 of 94 | 15 of 100 |
+| Tricks that worked, after protection | **4 of 94** | **2 of 100** |
+| Honest people wrongly flagged, after protection | 6 of 100 | 9 of 100 |
 
+<!-- end of main result -->
+
+I ran the full test once, on two free AI models, with the rules written down before the test.
 These tricks were made to fool this design. Both AIs stayed within the limits I set, but
 only just. See the [full result](step2_test/results/RESULT.md).
+
+All people and bank checks are invented. This is not a bank product.
 
 ## How it works
 

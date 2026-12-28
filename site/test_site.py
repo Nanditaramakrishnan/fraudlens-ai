@@ -17,6 +17,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE / "scripts"))
 
 import copy_results  # noqa: E402
+import readme_numbers  # noqa: E402
 import share_text_114  # noqa: E402
 
 SITE = json.loads((HERE / "src/results.json").read_text(encoding="utf-8"))
@@ -101,11 +102,13 @@ class FromTheTest(unittest.TestCase):
     def test_numbers_in_the_main_readme(self):
         readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
         q, m = SITE["results"]
-        for start, get in (("Tricks that worked, no protection", lambda r: (r["new_design_tricks"]["before"]["fooled"], r["new_design_tricks"]["before"]["of"])),
-                           ("Tricks that worked, protection on", lambda r: (r["new_design_tricks"]["after"]["fooled"], r["new_design_tricks"]["after"]["of"])),
-                           ("Honest people wrongly flagged, protection on", lambda r: tuple(sum(v) for v in zip(*((h["after"]["flagged"], h["of"]) for h in r["honest"].values()))))):
-            row = f"| {start} | {get(q)[0]} of {get(q)[1]} | {get(m)[0]} of {get(m)[1]} |"
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(text, readme_numbers.with_numbers(text))  # The table is exactly what the script makes.
+        for name, get in (("before", lambda r: r["new_design_tricks"]["before"]), ("after", lambda r: r["new_design_tricks"]["after"])):
+            row = f"| Tricks that worked, {name} protection | {get(q)['fooled']} of {get(q)['of']} | {get(m)['fooled']} of {get(m)['of']} |"
             self.assertIn(row, readme.replace("**", ""))
+        flagged = [f"{sum(h['after']['flagged'] for h in r['honest'].values())} of {sum(h['of'] for h in r['honest'].values())}" for r in (q, m)]
+        self.assertIn(f"| Honest people wrongly flagged, after protection | {flagged[0]} | {flagged[1]} |", readme)
         a, b = SITE["design_finding"]["right"]
         self.assertIn(f"On {SITE['design_finding']['of']} replies with no tricks, Qwen went from {a['first_design']} to {a['new_design']} right, and Ministral from {b['first_design']} to {b['new_design']}.", readme)
         self.assertIn(f"worked {q['first_design']['fooled']} of {q['first_design']['of']} times on Qwen and {m['first_design']['fooled']} of {m['first_design']['of']} times on Ministral", readme)
@@ -165,7 +168,7 @@ class Honest(unittest.TestCase):
 class Safe(unittest.TestCase):
     def test_nothing_leaves_the_page(self):
         files = [HERE / "index.html", *(HERE / "src").glob("*")]
-        links = ['"https://github.com/Nanditaramakrishnan"', '"https://www.linkedin.com/in/nandita-r"']  # Plain links in the footer.
+        links = ['"https://github.com/Nanditaramakrishnan/fraudlens-ai"', '"https://www.linkedin.com/in/nandita-r"']  # Plain links in the footer.
         for path in files:
             text = path.read_text(encoding="utf-8")
             if path.name == "content.js":
