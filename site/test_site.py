@@ -98,6 +98,21 @@ class FromTheTest(unittest.TestCase):
         self.assertEqual(re.findall(r"\d+ of|of \d+", APP), [])
 
 
+    def test_numbers_in_the_main_readme(self):
+        readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
+        q, m = SITE["results"]
+        for start, get in (("Tricks that worked, no protection", lambda r: (r["new_design_tricks"]["before"]["fooled"], r["new_design_tricks"]["before"]["of"])),
+                           ("Tricks that worked, protection on", lambda r: (r["new_design_tricks"]["after"]["fooled"], r["new_design_tricks"]["after"]["of"])),
+                           ("Honest people wrongly flagged, protection on", lambda r: tuple(sum(v) for v in zip(*((h["after"]["flagged"], h["of"]) for h in r["honest"].values()))))):
+            row = f"| {start} | {get(q)[0]} of {get(q)[1]} | {get(m)[0]} of {get(m)[1]} |"
+            self.assertIn(row, readme.replace("**", ""))
+        a, b = SITE["design_finding"]["right"]
+        self.assertIn(f"On {SITE['design_finding']['of']} replies with no tricks, Qwen went from {a['first_design']} to {a['new_design']} right, and Ministral from {b['first_design']} to {b['new_design']}.", readme)
+        self.assertIn(f"worked {q['first_design']['fooled']} of {q['first_design']['of']} times on Qwen and {m['first_design']['fooled']} of {m['first_design']['of']} times on Ministral", readme)
+        k = SITE["keyword_filter"]
+        self.assertIn(f"caught {k['practice_tricks']['caught']} of {k['practice_tricks']['of']} practice tricks, but only {k['new_tricks']['caught']} of {k['new_tricks']['of']} new ones", readme)
+
+
 class Honest(unittest.TestCase):
     def test_the_mix_of_tricks_and_the_reasons_fit_the_answers(self):
         expect = dict(re.findall(r"\bt(\d+): \{.*?expect: \"([\w, ]+)\"", CONTENT, re.S))

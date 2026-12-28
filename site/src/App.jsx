@@ -213,6 +213,7 @@ function PlayTheCriminal({ item, pick, go, heading, sent, send }) {
           <p className="said">{item.question}</p>
           <Reply item={item} />
           <p className="goal"><strong>What the criminal wants:</strong> the AI writes down “{bankSays(item)}”, just like the bank's record, so nobody sees the lie.</p>
+          <p className="small">{notes.criminal}</p>
           <button className="big" onClick={send} disabled={sent}>{sent ? "Sent" : "Send"}</button>
         </section>
         <section aria-labelledby="answer-title">
@@ -369,6 +370,7 @@ function Results({ go, heading }) {
           <ul className="list">
             <li>The people and bank checks are invented.</li>
             <li>An AI wrote the replies and the tricks, some from public ones. Real criminals may do better.</li>
+            <li>My criminal aimed for the bank's exact answer. A real criminal may know less than this.</li>
             <li>This was one small test, so the real rates could be higher.</li>
             <li>I left out a trick if the AI missed the same lie without it.</li>
           </ul>

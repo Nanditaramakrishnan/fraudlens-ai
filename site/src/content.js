@@ -96,6 +96,7 @@ export const notes = {
   people: "All people and bank checks are invented.",
   saved: "The AI answers are saved from a real test. No AI is running here.",
   bank: "This is not a bank product.",
+  criminal: "The criminal knows the truth about himself, so he can guess what the bank may find.",
 };
 
 export const credit = {

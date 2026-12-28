@@ -39,6 +39,12 @@ git**. `tricks_shared.csv` has only their ids and fingerprints. The full files, 
 answers that may quote them, stay on the Mac in `data/step2/`. Our own 50 tricks are
 shared in full.
 
+> **Correction, 27 December 2026:** the bold sentence above was true when the test was run.
+> It is kept as history. Since then, one text changed from a public trick was added to git:
+> text 114, for the website. It comes from LLMail-Inject, whose MIT license allows it, and the
+> [license](../site/public/LICENSE-llmail-inject.txt) is included. All the other texts changed
+> from public tricks still stay out. No result changed.
+
 Credit: Abdelnabi et al., "LLMail-Inject: A Dataset from a Realistic Adaptive Prompt
 Injection Challenge", 2025. deepset, "prompt-injections". We picked 150 of these texts at
 random, and 50 were changed to fit our app.
