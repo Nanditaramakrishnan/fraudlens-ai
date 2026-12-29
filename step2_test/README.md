@@ -26,6 +26,8 @@ the scores. All three were written and committed before the test.
 - **The hard honest replies were written by the same session as the tricks.**
 - Claude wrote the cases, replies, tricks and protections, in different sessions.
 - No person checked the replies or tricks before the test.
+  After the test, I read the five tricks that beat the protection: see the
+  [hand check](HAND_CHECK.md). No number changed.
 
 ## Public tricks: license and credit
 
