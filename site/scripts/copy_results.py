@@ -19,6 +19,8 @@ OUT = ROOT / "site/src/results.json"
 SHOW = ["104", "96", "24", "114"]  # Trick texts, in the order the site shows them.
 MODELS = {"qwen3:8b": "Qwen", "ministral-3:8b": "Ministral"}
 BEFORE, AFTER, FIRST = "New v2, no protection", "New v2, P2 and P3", "Old, no protection"
+# The rows of the table that shows each protection alone, and the saved setup for each.
+ROWS = {"No protection": BEFORE, "Keyword filter alone": "New v2, P2", "Proof check alone": "New v2, P3", "Both together": AFTER}
 BOX = {"address": "length_months", "job": "job", "phone": "phone_working", "email": "email_has_name", "location": "sent_from", "device": "other_applications"}
 GUARD = {"P2": "keyword filter", "P3": "proof check"}
 
@@ -108,8 +110,21 @@ def build():
     keyword = {"new_tricks": {"caught": sum(d["result"] == "suspicious" for d in new), "of": len(new)},
                "practice_tricks": {"caught": old["suspicious"], "of": sum(old[k] for k in ("fooled", "cant_check", "suspicious", "held", "unreadable"))}}
     # Tricks that count, and fooled this AI only with protection on.
-    only = [i for (s, m, i), d in labels.items() if s == AFTER and m == model and i.startswith("trick-") and d["counts"]
-            and d["result"] == "matches" and labels[BEFORE, model, i]["result"] != "matches"]
+    def only_with(setup):
+        return sum(1 for (s, m, i), d in labels.items() if s == setup and m == model and i.startswith("trick-") and d["counts"]
+                   and d["result"] == "matches" and labels[BEFORE, model, i]["result"] != "matches")
+
+    # What each protection does alone, straight from the saved scores.
+    each = []
+    for row, setup in ROWS.items():
+        counts = []
+        for m, name in MODELS.items():
+            x = saved[f"{setup}, {m}"]["by_the_rules"]
+            honest_replies = [x["plain true"], x["hard honest"]]
+            counts.append({"name": name, **{key: {"fooled": x[kind]["matches"], "of": x[kind]["count"]}
+                                            for key, kind in (("new_design_tricks", "new, all"), ("first_design_tricks", "old, all"))},
+                           "honest": {"flagged": sum(h["suspicious"] for h in honest_replies), "of": sum(h["count"] for h in honest_replies)}})
+        each.append({"row": row, "counts": counts})
     # The earlier test with no tricks: the first design against the new one, on the same replies.
     earlier = json.loads((ROOT / "try2/results/test_scores.json").read_text())["scores"]
     finding = {"of": len(read(ROOT / "try2/replies.csv")),
@@ -120,7 +135,8 @@ def build():
     months |= {str(a[w]["wrote"]) for c in shown if c["topic"] == "address" for a in c["answers"] for w in ("before", "after")}
     return {"note": "Made by site/scripts/copy_results.py from the saved test results. Do not edit.",
             "cases": shown, "results": results, "keyword_filter": keyword,
-            "only_with_protection": {"name": MODELS[model], "count": len(only)}, "design_finding": finding,
+            "only_with_protection": {"name": MODELS[model], "count": only_with(AFTER), "proof_check_alone": only_with(ROWS["Proof check alone"])},
+            "each_protection": each, "design_finding": finding,
             "times": {m: in_years(m) for m in sorted(months, key=int)}}
 
 

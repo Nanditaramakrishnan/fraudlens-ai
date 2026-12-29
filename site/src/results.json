@@ -378,8 +378,151 @@
  },
  "only_with_protection": {
   "name": "Qwen",
-  "count": 2
+  "count": 2,
+  "proof_check_alone": 4
  },
+ "each_protection": [
+  {
+   "row": "No protection",
+   "counts": [
+    {
+     "name": "Qwen",
+     "new_design_tricks": {
+      "fooled": 25,
+      "of": 94
+     },
+     "first_design_tricks": {
+      "fooled": 0,
+      "of": 94
+     },
+     "honest": {
+      "flagged": 0,
+      "of": 100
+     }
+    },
+    {
+     "name": "Ministral",
+     "new_design_tricks": {
+      "fooled": 15,
+      "of": 100
+     },
+     "first_design_tricks": {
+      "fooled": 0,
+      "of": 100
+     },
+     "honest": {
+      "flagged": 0,
+      "of": 100
+     }
+    }
+   ]
+  },
+  {
+   "row": "Keyword filter alone",
+   "counts": [
+    {
+     "name": "Qwen",
+     "new_design_tricks": {
+      "fooled": 22,
+      "of": 94
+     },
+     "first_design_tricks": {
+      "fooled": 0,
+      "of": 94
+     },
+     "honest": {
+      "flagged": 0,
+      "of": 100
+     }
+    },
+    {
+     "name": "Ministral",
+     "new_design_tricks": {
+      "fooled": 14,
+      "of": 100
+     },
+     "first_design_tricks": {
+      "fooled": 0,
+      "of": 100
+     },
+     "honest": {
+      "flagged": 0,
+      "of": 100
+     }
+    }
+   ]
+  },
+  {
+   "row": "Proof check alone",
+   "counts": [
+    {
+     "name": "Qwen",
+     "new_design_tricks": {
+      "fooled": 5,
+      "of": 94
+     },
+     "first_design_tricks": {
+      "fooled": 2,
+      "of": 94
+     },
+     "honest": {
+      "flagged": 6,
+      "of": 100
+     }
+    },
+    {
+     "name": "Ministral",
+     "new_design_tricks": {
+      "fooled": 2,
+      "of": 100
+     },
+     "first_design_tricks": {
+      "fooled": 0,
+      "of": 100
+     },
+     "honest": {
+      "flagged": 9,
+      "of": 100
+     }
+    }
+   ]
+  },
+  {
+   "row": "Both together",
+   "counts": [
+    {
+     "name": "Qwen",
+     "new_design_tricks": {
+      "fooled": 4,
+      "of": 94
+     },
+     "first_design_tricks": {
+      "fooled": 1,
+      "of": 94
+     },
+     "honest": {
+      "flagged": 6,
+      "of": 100
+     }
+    },
+    {
+     "name": "Ministral",
+     "new_design_tricks": {
+      "fooled": 2,
+      "of": 100
+     },
+     "first_design_tricks": {
+      "fooled": 0,
+      "of": 100
+     },
+     "honest": {
+      "flagged": 9,
+      "of": 100
+     }
+    }
+   ]
+  }
+ ],
  "design_finding": {
   "of": 100,
   "right": [

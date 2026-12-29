@@ -112,6 +112,52 @@ class FromTheTest(unittest.TestCase):
         for r in SITE["results"]:  # One "of" is shown for both numbers, so they must be the same.
             self.assertEqual(r["new_design_tricks"]["before"]["of"], r["new_design_tricks"]["after"]["of"])
 
+    def test_each_protection_matches_the_saved_scores_and_the_written_result(self):
+        written = (ROOT / "step2_test/results/RESULT.md").read_text(encoding="utf-8")
+        tricks = [written.split(f"## All setups: tricks made for the {d} design")[1].split("\n## ")[0] for d in ("old", "new")]
+        honest = written.split("## Honest replies, 50 of each kind")[1].split("\n## ")[0]
+        labels = ["no protection", "P2", "P3", "P2 and P3 (main)"]
+        self.assertEqual([e["row"] for e in SITE["each_protection"]], ["No protection", "Keyword filter alone", "Proof check alone", "Both together"])
+        for e, label in zip(SITE["each_protection"], labels):
+            for (model, name), c in zip(copy_results.MODELS.items(), e["counts"], strict=True):
+                self.assertEqual(c["name"], name)
+                for part, key in zip(tricks, ("first_design_tricks", "new_design_tricks")):
+                    self.assertIn(f"| Version 2, {label} | {model} | {c[key]['of']} | {c[key]['fooled']} |", part)
+                row = re.search(rf"\| Version 2, {re.escape(label)} \| {re.escape(model)} \| (\d+) \| (\d+) \|", honest)
+                self.assertEqual(c["honest"], {"flagged": int(row[1]) + int(row[2]), "of": 100})
+
+    def test_sentences_about_each_protection_are_true(self):
+        line = "The proof check stops most tricks but flags some honest people. The keyword filter flags nobody but stops little."
+        self.assertIn(line, CONTENT)
+        self.assertIn("{eachProtection}", APP)
+        self.assertIn(line, " ".join((ROOT / "README.md").read_text(encoding="utf-8").split()))
+        rows = [json.loads(x) for x in (ROOT / "step2_test/results/details.jsonl").read_text(encoding="utf-8").splitlines()]
+        got = {(d["setup"], d["model"], d["id"]): d for d in rows if d["id"].startswith("trick-") and d["counts"]}
+        none, keyword, proof, both = (e["counts"] for e in SITE["each_protection"])
+        for i, (model, name) in enumerate(copy_results.MODELS.items()):
+            start = none[i]["new_design_tricks"]["fooled"]
+            self.assertLess(proof[i]["new_design_tricks"]["fooled"], start / 2)  # "stops most tricks"
+            self.assertGreater(proof[i]["honest"]["flagged"], 0)
+            self.assertEqual(keyword[i]["honest"]["flagged"], 0)
+            self.assertGreater(keyword[i]["new_design_tricks"]["fooled"], start * 0.8)  # "stops little"
+            only = {s: sum(d["result"] == "matches" and got[copy_results.BEFORE, model, t]["result"] != "matches"
+                           for (x, m, t), d in got.items() if (x, m) == (s, model)) for s in copy_results.ROWS.values()}
+            want = SITE["only_with_protection"]
+            expected = (want["proof_check_alone"], want["count"], 0) if name == want["name"] else (0, 0, 0)
+            self.assertEqual((only["New v2, P3"], only[copy_results.AFTER], only["New v2, P2"]), expected)
+
+    def test_what_the_keyword_filter_adds_to_the_proof_check(self):
+        line = ("Adding the keyword filter to the proof check stopped only one more trick for Qwen and none for Ministral. "
+                "It cost nothing here, but I would not rely on it.")
+        self.assertIn(line, CONTENT)
+        self.assertIn("{filterAdds}", APP)
+        self.assertIn(line, " ".join((ROOT / "README.md").read_text(encoding="utf-8").split()))
+        proof, both = (next(e["counts"] for e in SITE["each_protection"] if e["row"] == row) for row in ("Proof check alone", "Both together"))
+        more = {p["name"]: p["new_design_tricks"]["fooled"] - b["new_design_tricks"]["fooled"] for p, b in zip(proof, both, strict=True)}
+        self.assertEqual(more, {"Qwen": 1, "Ministral": 0})
+        for p, b in zip(proof, both, strict=True):  # "It cost nothing here": no more honest people flagged.
+            self.assertEqual(p["honest"], b["honest"])
+
     def test_numbers_in_the_main_readme(self):
         readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
         q, m = SITE["results"]

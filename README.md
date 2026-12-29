@@ -29,6 +29,25 @@ only just. See the [full result](step2_test/results/RESULT.md).
 
 All people and bank checks are invented. This is not a bank product.
 
+## What each protection stops
+
+<!-- each protection: made by site/scripts/readme_numbers.py -->
+
+| Protection | Qwen: tricks that worked | Qwen: honest people flagged | Ministral: tricks that worked | Ministral: honest people flagged |
+|---|---|---|---|---|
+| No protection | 25 of 94 | 0 of 100 | 15 of 100 | 0 of 100 |
+| Keyword filter alone | 22 of 94 | 0 of 100 | 14 of 100 | 0 of 100 |
+| Proof check alone | 5 of 94 | 6 of 100 | 2 of 100 | 9 of 100 |
+| Both together | 4 of 94 | 6 of 100 | 2 of 100 | 9 of 100 |
+
+<!-- end of each protection -->
+
+The proof check stops most tricks but flags some honest people. The keyword filter flags
+nobody but stops little.
+
+Adding the keyword filter to the proof check stopped only one more trick for Qwen and none for
+Ministral. It cost nothing here, but I would not rely on it.
+
 ## How it works
 
 1. **The AI only reads.** It writes down what the applicant says in a small form.

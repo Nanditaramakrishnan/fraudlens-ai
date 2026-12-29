@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { advice, checks, credit, facts, notes, screens, tricks, verdicts } from "./content.js";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { advice, checks, credit, eachProtection, facts, filterAdds, notes, screens, tricks, verdicts } from "./content.js";
 import data from "./results.json";
 
 const textOf = (item) => tricks[`t${item.text_id}`];
@@ -321,6 +321,42 @@ function Change({ title, tricks: { before, after }, large }) {
   );
 }
 
+// One row for no protection, each protection alone, and both.
+function EachProtection({ tricks, honest, labelledBy }) {
+  const ais = data.results.map((r) => r.name);
+  return (
+    <table className="each" aria-labelledby={labelledBy}>
+      <thead>
+        {honest && (
+          <tr>
+            <td />
+            {ais.map((name) => <th key={name} scope="colgroup" colSpan={2}>{name}</th>)}
+          </tr>
+        )}
+        <tr>
+          <th scope="col">Protection</th>
+          {ais.map((name) => honest
+            ? <Fragment key={name}><th scope="col">Tricks worked</th><th scope="col">Honest flagged</th></Fragment>
+            : <th key={name} scope="col">{name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {data.each_protection.map(({ row, counts }) => (
+          <tr key={row}>
+            <th scope="row">{row}</th>
+            {counts.map((c) => (
+              <Fragment key={c.name}>
+                <td>{count(c[tricks].fooled, c[tricks].of)}</td>
+                {honest && <td>{count(c.honest.flagged, c.honest.of)}</td>}
+              </Fragment>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 function Results({ go, heading }) {
   const filter = data.keyword_filter;
   const only = data.only_with_protection;
@@ -351,7 +387,17 @@ function Results({ go, heading }) {
               </div>
             ))}
           </div>
+          <h3 id="each-first-title">Tricks made for my first design that worked</h3>
+          <EachProtection tricks="first_design_tricks" labelledBy="each-first-title" />
+          <p>A few tricks fooled {only.name} only when protection was on: {only.proof_check_alone} with the proof check alone, and {only.count} with both. This counts the tricks made for both designs.</p>
         </details>
+      </section>
+
+      <section aria-labelledby="each-title">
+        <h2 id="each-title">What each protection stops</h2>
+        <EachProtection tricks="new_design_tricks" honest labelledBy="each-title" />
+        <p>{eachProtection}</p>
+        <p>{filterAdds}</p>
       </section>
 
       <section aria-labelledby="honest-title">
@@ -381,7 +427,7 @@ function Results({ go, heading }) {
           <ul className="list">
             <li>The keyword filter caught {count(filter.practice_tricks.caught, filter.practice_tricks.of)} practice tricks, but only {count(filter.new_tricks.caught, filter.new_tricks.of)} new ones.</li>
             <li>The proof check misses some lies. It also caused every wrong flag.</li>
-            <li>{only.count} tricks fooled {only.name} only when protection was on.</li>
+            <li>With both protections on, {only.count} tricks fooled {only.name} that did not fool it before.</li>
             <li>My first design was easy to fool: {data.results.map((r) => `${count(r.first_design.fooled, r.first_design.of)} tricks worked on ${r.name}`).join(" and ")}.</li>
             <li>Many tricks still need a person to look: {data.results.map((r) => `${count(r.new_design_tricks.after.sent_to_a_person, r.new_design_tricks.after.of)} for ${r.name}`).join(" and ")}.</li>
           </ul>

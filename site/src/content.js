@@ -85,6 +85,10 @@ export const caught = {
   "the reply gives two different values": "The proof check stopped it. The lie and the trick say two different things, so a person must look.",
 };
 
+export const eachProtection = "The proof check stops most tricks but flags some honest people. The keyword filter flags nobody but stops little.";
+
+export const filterAdds = "Adding the keyword filter to the proof check stopped only one more trick for Qwen and none for Ministral. It cost nothing here, but I would not rely on it.";
+
 export const advice = [
   "Let the AI only read. Let plain code compare.",
   "Make the AI show proof from the person's own words.",
