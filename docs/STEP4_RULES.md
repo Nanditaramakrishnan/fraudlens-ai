@@ -1,8 +1,8 @@
 # Step 4: rules for the test on one online model
 
-Written on 28 December 2026, before anything was sent to the model. **Draft:** these rules are
-frozen with a git tag before the first test question. After that, nothing changes, whatever
-the results are.
+Written on 28 December 2026, before anything was sent to the model. **Frozen on 28 December
+2026** with the git tag `step4-frozen`, before the first test question. From now on, nothing
+changes, whatever the results are.
 
 ## What this test is
 

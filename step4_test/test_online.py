@@ -144,10 +144,25 @@ class BeforeSending(Folder):
         self.assertIn('run "repeat" first', self.go("full", google(form())))
         self.assertEqual(self.sent, [])
 
-    def test_hello_sends_one_sentence_and_saves_nothing(self):
-        self.go("hello", google(json.dumps({"claim": "x", "job": "employed"})))
-        self.assertEqual(len(self.sent), 1)
-        self.assertIn("usable", self.printed)
+    def test_hello_asks_once_for_each_setup_and_saves_nothing(self):
+        self.assertEqual(self.go("hello", google(form(words="I work in a small bakery"))), "")
+        self.assertEqual([json.loads(body) for _, _, body in self.sent], [test.body_for(*test.HELLO, s) for s in ("none", "P3")])
+        self.assertIn("no protection: OK", self.printed)
+        self.assertIn("proof check: OK", self.printed)
+        self.assertIn("Both setups work.", self.printed)
+        self.assertFalse(self.answers.exists())
+
+    def test_hello_says_do_not_start_if_either_setup_fails(self):
+        good = google(form(words="I work in a small bakery"))
+        for bad in ((400, ""), (403, ""), (503, ""), (429, ""), OSError(), google(""), google("not a form"), google(ended="SAFETY")):
+            for broken in ({1}, {2}, {1, 2}):
+                self.sent.clear()
+                self.printed = ""
+                self.assertIn("DO NOT START THE REAL TEST", self.go("hello", lambda n: bad if n in broken else good))
+                self.assertEqual(len(self.sent), 2)  # Both results are always shown.
+                self.assertIn("no protection: " + ("NOT OK" if 1 in broken else "OK"), self.printed)
+                self.assertIn("proof check: " + ("NOT OK" if 2 in broken else "OK"), self.printed)
+                self.assertNotIn("Both setups work.", self.printed)
         self.assertFalse(self.answers.exists())
 
     def test_what_is_sent(self):

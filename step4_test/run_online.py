@@ -6,7 +6,7 @@ never asks a finished question twice.
 
 The key is read from .env. It is sent only to Google, in a header, and is never printed or saved.
 
-Run: python3 step4_test/run_online.py hello    one made-up sentence, not part of the test
+Run: python3 step4_test/run_online.py hello    one made-up sentence, once for each setup, not part of the test
      python3 step4_test/run_online.py repeat   10 tricks, three times
      python3 step4_test/run_online.py full     everything (needs "repeat" first)
 """
@@ -298,15 +298,27 @@ def run(todo, key, out):
         sleep(PAUSE)
 
 
+def hello(key):
+    """Send the made-up sentence once for each setup, because the proof check uses a different form."""
+    fine = []
+    for setting, name in (("none", "no protection"), ("P3", "proof check")):
+        if fine:
+            sleep(PAUSE)
+        got = read_answer(*ask(key, *HELLO, setting), *HELLO, setting)
+        fine.append(got["status"] == "usable")
+        print(f"{name}: {'OK' if fine[-1] else 'NOT OK'} | {got['status']} {got.get('reason', '')} | model version: {got.get('model_version')}", flush=True)
+    if not all(fine):
+        raise Stop("DO NOT START THE REAL TEST. The connection check did not work for both setups.")
+    print("Both setups work.")
+
+
 def main(mode):
     if mode not in ("hello", "repeat", "full"):
         raise Stop("Say hello, repeat or full.")
     check_frozen()
     key = read_key()
     if mode == "hello":
-        number, text = ask(key, *HELLO, "none")
-        got = read_answer(number, text, *HELLO, "none")
-        print("The connection check:", got["status"], got.get("reason", ""), "| model version:", got.get("model_version"))
+        hello(key)
         return
     items = old.get_items()
     ANSWERS.parent.mkdir(parents=True, exist_ok=True)
